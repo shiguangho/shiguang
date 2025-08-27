@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楞严咒句偈疏解</title>
+    <style>
+        /* --- CSS变量：用于主题和字体切换 --- */
+        :root {
+            /* 各部分字体样式变量 */
+            --translation-font-size: 1.1rem;
+            --translation-font-weight: normal;
+            --translation-color: var(--color-text);
+            --translation-font-family: 'SongTi', 'SimSun', '宋体', serif;
+
+            --scholarly-explanation-font-size: 1.1rem;
+            --scholarly-explanation-font-weight: normal;
+            --scholarly-explanation-color: var(--color-text);
+            --scholarly-explanation-font-family: 'SongTi', 'SimSun', '宋体', serif;
+
+            --verse-font-size: 1.3rem;
+            --verse-font-weight: normal;
+            --verse-color: var(--color-text);
+            --verse-font-family: 'KaiTi', '楷体', serif;
+
+            --commentary-font-size: 1.1rem;
+            --commentary-font-weight: normal;
+            --commentary-color: var(--color-text);
+            --commentary-font-family: 'SongTi', 'SimSun', '宋体', serif;
+        }
+
+        /* 1. 主题颜色定义 */
+        body.theme-paper {
+            --color-background-image: url('https://placehold.co/1920x1080/FDFBF5/FDFBF5?text=+');
+            --color-text: #3D3D3D;
+            --color-accent: #D4AF37;
+            --color-accent-dark: #B8860B;
+            --color-container-bg: rgba(253, 251, 245, 0.9);
+            --color-container-border: rgba(184, 134, 11, 0.4);
+            --petal-color: #ffb6c1;
+        }
+        body.theme-night {
+            --color-background-image: url('https://placehold.co/1920x1080/2c3e50/2c3e50?text=+');
+            --color-text: #ecf0f1;
+            --color-accent: #f1c40f;
+            --color-accent-dark: #f39c12;
+            --color-container-bg: rgba(44, 62, 80, 0.92);
+            --color-container-border: var(--color-accent);
+            --petal-color: rgba(241, 196, 15, 0.7);
+        }
+        body.theme-celadon {
+            --color-background-image: url('https://placehold.co/1920x1080/e8f5e9/e8f5e9?text=+');
+            --color-text: #37474f;
+            --color-accent: #66bb6a;
+            --color-accent-dark: #43a047;
+            --color-container-bg: rgba(255, 255, 255, 0.92);
+            --color-container-border: var(--color-accent);
+            --petal-color: #f8bbd0;
+        }
+        body.theme-dawn {
+            --color-background-image: url('https://placehold.co/1920x1080/fff3e0/fff3e0?text=+');
+            --color-text: #4e342e;
+            --color-accent: #ffab40;
+            --color-accent-dark: #ff9100;
+            --color-container-bg: rgba(255, 243, 224, 0.9);
+            --color-container-border: var(--color-accent);
+            --petal-color: #ffcc80;
+        }
+        body.theme-forest {
+            --color-background-image: url('https://placehold.co/1920x1080/385139/385139?text=+');
+            --color-text: #e8f5e9;
+            --color-accent: #a5d6a7;
+            --color-accent-dark: #81c784;
+            --color-container-bg: rgba(56, 81, 57, 0.9);
+            --color-container-border: var(--color-accent);
+            --petal-color: rgba(255, 255, 255, 0.6);
+        }
+ body.theme-bamboo {
+            --color-background-image: url('https://placehold.co/1920x1080/D2E5D2/D2E5D2?text=+');
+            --color-text: #2F4F4F;
+            --color-accent: #3CB371;
+            --color-accent-dark: #2E8B57;
+            --color-container-bg: rgba(240, 248, 240, 0.9);
+            --color-container-border: var(--color-accent);
+            --petal-color: #98FB98;
+        }
+        body.theme-ink {
+            --color-background-image: url('https://placehold.co/1920x1080/F5F5F5/F5F5F5?text=+');
+            --color-text: #333333;
+            --color-accent: #808080;
+            --color-accent-dark: #505050;
+            --color-container-bg: rgba(255, 255, 255, 0.85);
+            --color-container-border: #A9A9A9;
+            --petal-color: #B0C4DE;
+        }
+        body.theme-sunset {
+            --color-background-image: url('https://placehold.co/1920x1080/FFDAB9/FFDAB9?text=+');
+            --color-text: #8B4513;
+            --color-accent: #FFA07A;
+            --color-accent-dark: #E9967A;
+            --color-container-bg: rgba(255, 239, 213, 0.9);
+            --color-container-border: var(--color-accent);
+            --petal-color: #FFC0CB;
+        }
+
+        /* 2. 字体定义 */
+        body.font-songti { font-family: 'SongTi', 'SimSun', '宋体', serif; }
+        body.font-kaiti { font-family: 'KaiTi', '楷体', serif; }
+        body.font-heiti { font-family: 'HeiTi', 'SimHei', '黑体', sans-serif; }
+        body.font-lishu { font-family: 'LiSu', '隶书', serif; }
+        body.font-yahei { font-family: 'Microsoft YaHei', '微软雅黑', sans-serif; }
+        body.font-fangsong { font-family: 'FangSong', '仿宋', serif; }
+        body.font-youyuan { font-family: 'YouYuan', '幼圆', sans-serif; }
+        body.font-stxihei { font-family: 'STHeiti Light', '华文细黑', sans-serif; }
+        body.font-stxingkai { font-family: 'STXingkai', '华文行楷', cursive; }
+        body.font-stxinwei { font-family: 'STXinwei', '华文新魏', serif; }
+        body.font-stliti { font-family: 'STLiti', '华文隶书', serif; }
+        body.font-pingfang { font-family: 'PingFang SC', '苹方', sans-serif; }
+        body.font-hiragino { font-family: 'Hiragino Sans GB', '冬青黑体', sans-serif; }
+
+        /* --- 整体与背景风格 (关键修改) --- */
+        html { font-size: 16px; }
+        body {
+            background-image: var(--color-background-image);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--color-text);
+            margin: 0;
+            padding: 20px 10px; /* 为容器提供外边距 */
+            min-height: 100vh; /* 确保 body 至少和视口一样高 */
+            box-sizing: border-box;
+            transition: background-image 0.5s ease, color 0.5s ease;
+        }
+        
+        /* --- 布局与容器 (关键修改) --- */
+        .container {
+            max-width: 800px;
+            width: 100%; 
+            margin: 0 auto; /* 水平居中 */
+            background-color: var(--color-container-bg);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border-radius: 12px;
+            padding: 20px 15px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--color-container-border);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease;
+        }
+
+        /* --- 左上角捏花指图标 (已更换) --- */
+        .buddha-hand-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            z-index: 50;
+            opacity: 0.7;
+            fill: var(--color-accent-dark);
+        }
+
+        /* --- 右上角设置菜单 (图标已更换，增加滚动) --- */
+        .settings-container { position: fixed; top: 15px; right: 15px; z-index: 100; }
+        .settings-button { background: none; border: none; padding: 5px; cursor: pointer; }
+        .settings-button svg { width: 32px; height: 32px; transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); fill: var(--color-accent-dark); }
+        .settings-button.open svg { transform: rotate(135deg); }
+        .settings-panel {
+            background-color: var(--color-container-bg);
+            border: 1px solid var(--color-container-border);
+            border-radius: 8px;
+            padding: 15px;
+            position: absolute;
+            top: 50px;
+            right: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 250px;
+            opacity: 0;
+            transform: translateY(-10px);
+            visibility: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+            max-height: calc(100vh - 80px); /* 关键修改：限制最大高度 */
+            overflow-y: auto; /* 关键修改：内容溢出时显示滚动条 */
+        }
+        .settings-panel.open { opacity: 1; transform: translateY(0); visibility: visible; }
+        .settings-panel h3 {
+            font-family: 'KaiTi', '楷体', serif;
+            margin: 0 0 5px 0;
+            font-size: 1rem;
+            color: var(--color-accent-dark);
+            border-bottom: 1px solid var(--color-container-border);
+            padding-bottom: 5px;
+        }
+        .settings-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .settings-group label { font-size: 0.9em; white-space: nowrap; }
+        .settings-group input[type="number"] { width: 60px; }
+        .settings-group input[type="color"] { padding: 0; border: none; width: 30px; height: 30px; background: none; cursor: pointer; }
+        .settings-group select { flex-grow: 1; }
+        .settings-panel select, .settings-panel input, .settings-panel button {
+            padding: 6px; border-radius: 4px; border: 1px solid #ddd;
+            font-size: 0.9em; box-sizing: border-box; background-color: #fff; color: #333;
+        }
+        .toggle-button {
+            padding: 6px 10px;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+        }
+        .toggle-button.active {
+            background-color: var(--color-accent);
+            color: white;
+            border-color: var(--color-accent-dark);
+        }
+
+        /* --- 内容区域 (关键修改) --- */
+        .content-area { 
+            display: flex; 
+            flex-direction: column; 
+        }
+        #content-display { 
+            /* 默认是单列布局，适合移动端 */
+        }
+        
+        /* 桌面端双栏布局 */
+        @media (min-width: 1024px) {
+            .container { max-width: 1400px; padding: 30px 40px; }
+            #content-display { display: flex; gap: 40px; }
+            .left-column { flex: 0 0 40%; padding-right: 20px; border-right: 1px solid var(--color-container-border); }
+            .right-column { flex: 1; padding-left: 20px; }
+        }
+        
+        h1 {
+            font-family: 'KaiTi', '楷体', serif; color: var(--color-accent-dark);
+            text-align: center; font-weight: normal; margin: 0 0 10px 0;
+            font-size: 1.8rem; display: flex; align-items: center; justify-content: center;
+            text-shadow: 0 0 10px var(--color-accent);
+        }
+        .main-controls {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        .content-block { margin-bottom: 1.2rem; }
+        .content-block strong { font-family: 'KaiTi', '楷体', serif; color: var(--color-accent-dark); font-size: 1.2rem; display: block; margin-bottom: 0.5rem; }
+        .mantra-line { font-family: 'KaiTi', '楷体', serif; font-size: 1.6rem; font-weight: bold; text-align: center; margin-bottom: 1.2rem; color: var(--color-text); }
+        #verse-block {
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50,5 C20,25 10,40 10,65 C10,90 30,95 50,95 C70,95 90,90 90,65 C90,40 80,25 50,5 Z' fill='currentColor' opacity='0.05'/%3E%3C/svg%3E");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 80%;
+            padding: 20px 0;
+        }
+        .verse { font-family: var(--verse-font-family); font-size: var(--verse-font-size); font-weight: var(--verse-font-weight); color: var(--verse-color); line-height: 1.8; white-space: pre-wrap; text-align: center; margin: 0.8rem 0; }
+        .commentary-prose { line-height: 1.9; text-align: justify; margin-bottom: 1em; }
+        .commentary-verse { font-family: 'FangSong', '仿宋', serif; font-size: 1.1rem; line-height: 1.8; white-space: pre-wrap; margin: 1em 2em; font-style: normal; color: var(--color-text); font-weight: bold; }
+        .translation { font-family: var(--translation-font-family); font-size: var(--translation-font-size); font-weight: var(--translation-font-weight); color: var(--translation-color); line-height: 1.9; text-align: justify; }
+        .scholarly-explanation { font-family: var(--scholarly-explanation-font-family); font-size: var(--scholarly-explanation-font-size); font-weight: var(--scholarly-explanation-font-weight); color: var(--scholarly-explanation-color); line-height: 1.9; text-align: justify; }
+        .commentary { font-family: var(--commentary-font-family); font-size: var(--commentary-font-size); font-weight: var(--commentary-font-weight); color: var(--commentary-color); }
+
+        .proof-text { font-size: 0.9rem; color: #777; font-style: italic; text-align: center; }
+        .hidden { display: none; }
+
+        /* --- 导航按钮 (关键修改) --- */
+        .navigation-buttons { 
+            display: flex; 
+            justify-content: space-between; 
+            width: 100%;
+            padding-top: 15px; /* 与内容区增加一些间距 */
+            margin-top: auto; /* 关键：使其在 flex 容器中置底 */
+        }
+
+        .btn {
+            background: linear-gradient(145deg, var(--color-accent), var(--color-accent-dark));
+            color: white; border: none; padding: 10px 20px; border-radius: 5px; font-size: 1rem; cursor: pointer;
+            transition: all 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .btn:disabled { background: #cccccc; cursor: not-allowed; transform: none; box-shadow: none; color: #666; }
+
+        /* --- 飘花效果 --- */
+        #petal-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+        .petal {
+            position: absolute;
+            background-color: var(--petal-color);
+            opacity: 0;
+            animation: fall linear forwards;
+            will-change: transform, opacity;
+        }
+        .petal.shape-default { border-radius: 10% 80% 10% 80%; }
+        .petal.shape-oval { border-radius: 50%; }
+        .petal.shape-leaf { border-radius: 50% 0; }
+
+        @keyframes fall {
+            0% { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg) translateX(calc(var(--sway) * 100px)); opacity: 0; }
+        }
+
+        /* 美化滚动条 */
+        *::-webkit-scrollbar { width: 8px; }
+        *::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 4px; }
+        *::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 4px; }
+        *::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dark); }
+    </style>
+</head>
+<body class="theme-paper font-songti">
+    <div id="petal-container"></div>
+    
+    <!-- 左上角图标：捏花指 -->
+    <div class="buddha-hand-icon">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M62,95 C58,94 54,92 50,88 C40,80 35,70 32,60 C29,50 30,40 35,30 C40,20 48,12 58,8 C68,4 78,8 85,15 C92,22 95,32 92,42 C89,52 82,60 75,68 C70,74 65,80 62,85 L62,95 Z M50,55 C52,53 54,51 56,49 C60,45 65,42 70,42 C75,42 80,45 82,50 C84,55 82,60 78,64 C74,68 68,70 62,70 C56,70 52,67 50,65" stroke="currentColor" stroke-width="3" fill-opacity="0.8" />
+            <path d="M48,52 C46,50 44,48 42,45 C38,40 35,35 35,30 C35,25 38,20 42,18 C46,16 52,18 56,22 C60,26 62,32 60,38 C58,44 52,48 48,52Z" stroke="currentColor" stroke-width="3" fill-opacity="0.8"/>
+        </svg>
+    </div>
+
+    <div class="settings-container">
+        <!-- 右上角图标：花朵 -->
+        <button class="settings-button" id="settings-toggle-button">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50,30 C20,30 20,60 50,60 C80,60 80,30 50,30 Z" transform="rotate(0, 50, 50)"/>
+                <path d="M50,30 C20,30 20,60 50,60 C80,60 80,30 50,30 Z" transform="rotate(45, 50, 50)"/>
+                <path d="M50,30 C20,30 20,60 50,60 C80,60 80,30 50,30 Z" transform="rotate(90, 50, 50)"/>
+                <path d="M50,30 C20,30 20,60 50,60 C80,60 80,30 50,30 Z" transform="rotate(135, 50, 50)"/>
+                <circle cx="50" cy="50" r="15"/>
+            </svg>
+        </button>
+        <div class="settings-panel" id="settings-panel">
+            <h3>页面设置</h3>
+            <div class="settings-group">
+                <label for="jump-input">跳转:</label>
+                <input type="number" id="jump-input" placeholder="句号" min="1">
+                <button id="jump-button">GO</button>
+            </div>
+            <div class="settings-group">
+                <label for="font-select">字体:</label>
+                <select id="font-select">
+                    <option value="songti">宋体</option>
+                    <option value="kaiti">楷体</option>
+                    <option value="heiti">黑体</option>
+                    <option value="lishu">隶书</option>
+                    <option value="yahei">微软雅黑</option>
+                    <option value="fangsong">仿宋</option>
+                    <option value="youyuan">幼圆</option>
+                    <option value="stxihei">华文细黑</option>
+                    <option value="stxingkai">华文行楷</option>
+                    <option value="stxinwei">华文新魏</option>
+                    <option value="stliti">华文隶书</option>
+                    <option value="pingfang">苹方 (苹果设备)</option>
+                    <option value="hiragino">冬青黑体 (苹果设备)</option>
+                </select>
+            </div>
+            <div class="settings-group">
+                <label for="theme-select">主题:</label>
+                <select id="theme-select">
+                    <option value="paper">素雅宣纸</option>
+                    <option value="night">宁静夜间</option>
+                    <option value="celadon">淡雅青瓷</option>
+                    <option value="dawn">清晨微光</option>
+                    <option value="forest">静谧森林</option> 
+                    <option value="bamboo">清雅竹林</option>
+                    <option value="ink">淡泊水墨</option>
+                    <option value="sunset">落日余晖</option>
+                </select>
+            </div>
+            
+            <h3>各部分字体</h3>
+            <div data-section="translation">
+                <div class="settings-group"><label>【譯】</label><input type="color" class="color-picker"><button class="toggle-button bold-toggle">粗</button></div>
+                <div class="settings-group"><input type="range" class="size-slider" min="12" max="24" step="1" value="17"></div>
+            </div>
+            <div data-section="scholarly-explanation">
+                <div class="settings-group"><label>【釋】</label><input type="color" class="color-picker"><button class="toggle-button bold-toggle">粗</button></div>
+                <div class="settings-group"><input type="range" class="size-slider" min="12" max="24" step="1" value="17"></div>
+            </div>
+            <div data-section="verse">
+                <div class="settings-group"><label>【颂】</label><input type="color" class="color-picker"><button class="toggle-button bold-toggle">粗</button></div>
+                <div class="settings-group"><input type="range" class="size-slider" min="14" max="28" step="1" value="20"></div>
+            </div>
+            <div data-section="commentary">
+                <div class="settings-group"><label>【解】</label><input type="color" class="color-picker"><button class="toggle-button bold-toggle">粗</button></div>
+                <div class="settings-group"><input type="range" class="size-slider" min="12" max="24" step="1" value="17"></div>
+            </div>
+
+            <h3>飘花效果</h3>
+            <div class="settings-group">
+                <label for="petal-toggle">开启飘花:</label>
+                <button class="toggle-button" id="petal-toggle">OFF</button>
+            </div>
+             <div class="settings-group">
+                <label for="petal-density">花瓣密度:</label>
+                <input type="range" id="petal-density" min="0" max="10" value="4">
+            </div>
+            <div class="settings-group">
+                <label for="petal-size">花瓣大小:</label>
+                <input type="range" id="petal-size" min="5" max="20" value="10">
+            </div>
+             <div class="settings-group">
+                <label for="petal-speed">飘落速度:</label>
+                <input type="range" id="petal-speed" min="1" max="20" value="10">
+            </div>
+            <div class="settings-group">
+                <label for="petal-color">花瓣颜色:</label>
+                <input type="color" id="petal-color-picker" value="#ffb6c1">
+            </div>
+            <div class="settings-group">
+                <label for="petal-shape">花瓣样貌:</label>
+                <select id="petal-shape">
+                    <option value="shape-default">默认</option>
+                    <option value="shape-oval">椭圆</option>
+                    <option value="shape-leaf">叶子</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    
+ <div class="content-area">
+            <h1>楞严咒句偈疏解</h1>
+            <div class="main-controls">
+                <span id="counter"></span>
+            </div>
+            <div id="content-display">
+                <div class="left-column">
+                    <h2 class="mantra-line" id="mantra-line"></h2>
+                    <div id="verse-block" class="content-block hidden"><strong>【颂】</strong><pre class="verse" id="verse"></pre></div>
+                </div>
+                <div class="right-column">
+                    <div id="proof-text-block" class="content-block hidden"><p class="proof-text" id="proof-text"></p></div>
+                    <div id="translation-block" class="content-block hidden"><strong>【譯】</strong><p class="translation" id="translation"></p></div>
+                    <div id="scholarly-explanation-block" class="content-block hidden"><strong>【釋】</strong><p class="scholarly-explanation" id="scholarly-explanation"></p></div>
+                    <div id="commentary-block" class="content-block hidden"><strong>【解】</strong><div class="commentary" id="commentary"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="navigation-buttons" id="nav-buttons">
+            <button class="btn nav-button" id="prev-button">上一句</button>
+            <button class="btn nav-button" id="next-button">下一句</button>
+        </div>
+    </div>
+
+    <script>
+        const data = [
+          { "id": 1, "mantra_line": "（一）南無薩怛他", "translation": "南無者。我今敬禮。薩怛下。皈命一切如來應正等覺。", "scholarly_explanation": "南無者。或那謨。南摩。此翻皈命。或信從。敬依。皈禮。度我。薩怛他。即薩哩縛。梵音賒切。翻一切。十方虛空法界普徧也。", "verse": "皈命敬投义那谟  三业清净萨怛他\n烦恼菩提唯心现  迷时凡夫觉佛陀", "commentary": "念咒前先念「稽首光明大佛顶。如来万行首楞严。若人志心能持诵。一切所求皆圆满。」「南无」意为恭敬亦是最相信的意思，没有丝毫怀疑。所以说皈命敬投，把自己的身心性命都皈依给佛了，也就是没有条件地信仰佛，知道佛会度我的。所以说「皈命敬投义那谟」。那谟即南无，为梵语。即皈命敬投之意。亦即信从，敬礼之意。\n「三业清净萨怛他」：萨怛他为梵语，译为一切。这一切包括身口意。身不犯杀盗淫，口不犯妄言、绮语、两舌、恶口，心没有贪瞋痴。身口意都清净，就叫萨怛他。\n「烦恼菩提唯心现」：烦恼和菩提如手掌的两面。这面是烦恼，翻过来即是菩提。往光明的路走即是菩提，往黑暗的路走即烦恼。所以说唯心所现。就好像冰是水，水也是冰成的。二者相因相袭互相由借。冷时水变成冰，热时冰化成水，也就是向光明路上走，烦恼就变成菩提，向黑暗路上走，菩提也变成烦恼。就像水和冰是一样的道理。看你如何去做。\n「迷时凡夫觉佛陀」：迷时是凡夫，觉悟就成佛。佛是众生成的，不是本来就有佛。众生皆有佛性，本来是佛，只因迷了叫众生，若觉悟了便成佛。天堂地狱一念间，一念觉地狱便变成天堂，一念迷天堂便变成地狱，所以觉迷只在一念间，一念觉，众生就是佛，一念迷，你就能成佛也还是个众生。何谓觉？即有大智慧者，不糊涂。何谓迷？即大愚痴的人，这点每个人要注意。", "proof_text": null },
+          { "id": 2, "mantra_line": "（二）蘇伽多耶", "translation": null, "scholarly_explanation": "蘇伽多耶。梵語通二。一云阿伽陀。秦翻如來。即阿誐多。一云修伽陀。秦翻善逝。即素誐多。十號中二。", "verse": "无来无去镜中华  非空非色水月斜\n离尘绝相有何住  头上安头演若达", "commentary": "苏伽多耶为如来。何谓如来？无所从来，亦无所去，故曰如来。不来不去，好像来，但也好像没来。所以说「无来无去镜中华」，也没有从来，也没有所去，就好像镜中之华一样，你说镜里的华从哪里来的，又到什么地方去？\n「非空非色水月斜」：也不是空也不是色，好像水中月没有一个真实的体，只是影子照在水里。\n「离尘绝相有何住」：若能离开一切的染污，尘即染污，「绝相」就是没有一个执着相。有什么可执着的？什么执着都没有了。无相还有什么可执着的。\n「头上安头演若达」：不要学演若达多。演若达多一早起来照镜子，见镜里有一个头，自己怎么没有头，便跑到大街上，到处问人：你看到我的头吗？人家也不明白他说什么。你若头上安头就像演若达多一样，不要那么颠倒，那么狂。", "proof_text": null },
+          { "id": 3, "mantra_line": "（三）阿羅訶帝", "translation": null, "scholarly_explanation": "阿羅訶帝。秦云應供。", "verse": "应受人天真供养  种福植慧感遂通\n因圆果满成万行  是则名为大觉王", "commentary": "阿羅诃帝是梵语，译为应供，就是应该受人天的供养。\n「种福植慧感遂通」：不论你是种福，是植慧，求智慧，只要有诚心都会得到，都会满你的愿。\n「因圆果满成万行」：修行到因也满，果也满，就能具足万行。\n「是则名为大觉王」：这就是大觉王，大觉世尊。你若不信可以试试看。", "proof_text": null },
+          { "id": 4, "mantra_line": "（四）三藐三菩陀寫", "translation": null, "scholarly_explanation": "三藐句者。秦言正徧知覺。十號中二三號也。寫者。翻盡。該攝皆盡義。\n先皈佛寶。皈依十方盡虛空界一切佛也。", "verse": "虚空法界光明藏  十方三世大智尊\n我今皈命真实性  正徧知觉妙法堂", "commentary": "三藐三菩陀写译为正徧知觉，「写」译为尽虚空遍法界。十方三世一切佛都该摄遍了。所以佛法不论你如何讲都有道理，不必执着，无有定法。这「写」字之义即无尽无量的常住佛法僧三宝。\n（南無薩怛他 蘇伽多耶 阿羅訶帝 三藐三菩陀寫）这句是说皈依佛宝，皈依十方三世尽虚空遍法界无尽的佛宝。偈颂说「虚空法界光明藏」，佛在尽虚空遍法界里即大光明藏。光明即智慧，所以说「十方三世大智尊」。大智尊即佛，佛即大智慧者。\n「我今皈命真实性」：我愿皈依十方无尽大佛顶真实性。\n「正徧知觉妙法堂」：妙法堂即佛的道场。何以说妙法堂，因其无尽之故。", "proof_text": null },
+          { "id": 5, "mantra_line": "（五）南無薩怛他", "translation": "皈命一切諸佛大佛頂首。", "scholarly_explanation": null, "verse": "信从圣教两足尊  内施外施效能仁\n一切无着即自在  解脱知见无我人", "commentary": "这句又是南无萨怛他。「信从圣教两足尊」：南无即信从，信从佛的教法。两足即福也足慧也足，福慧双圆。\n「内施外施效能仁」：佛当初布施内财，外财他也布施。内财即头目脑髓，没有哪一种东西他不布施的。外财是国家、城市、妻子儿女。没有一样他舍不得的。「能仁」即释迦牟尼佛的名字。\n「一切无着即自在」：你若什么都不执着就真正自在。若有所执着就得不到自在。\n「解脱知见无我人」：你若解脱了知见，没有了执着，这时我也没有了，人也没有了。", "proof_text": "真言集云。曩謨薩哩縛。怛他阿誐多。矩致烏瑟尼釤。" },
+          { "id": 6, "mantra_line": "（六）佛陀俱胝瑟尼釤", "translation": null, "scholarly_explanation": "佛陀。翻覺者。即怛他誐多。翻如來也。俱知。同矩致。翻百億。謂百億相好也。瑟尼釤。密部經云。烏瑟膩沙。翻頂。佛頂法相。總謂皈敬一切諸佛。無比最勝頂相好也。\n次皈法寶。佛頂首楞嚴是也。", "verse": "百亿相好庄严身  大佛顶首秘灵文\n若人受持勤精进  皈依法宝日日新", "commentary": "佛陀译为觉者，觉悟的人。觉有自觉、觉他、觉满。自觉为二乘的人，已经觉悟了，和凡夫不同。凡夫是不觉。二乘是自觉。二乘就是声闻阿罗汉缘觉。声闻闻佛的声音而悟道。缘觉修十二因缘而悟道。二乘是自了汉，只知自觉，不知觉他，不能以先觉觉后觉，不能用他自己觉悟的法门去教他人，令其他人也觉悟。菩萨和二乘就不同，菩萨能自觉又能觉他，可是还未能觉行圆满。在自度度他，自觉觉他，自利利他的路上走，未到佛的果位上。佛和菩萨不同了，佛能自觉又能觉他，而且觉行圆满，万行也圆满。所谓三觉圆万德备，所以称为佛。\n俱胝是梵语，译为百亿，百亿相好庄严。是在因地所修的。所谓三祇修福慧，百劫种相好。有百亿的相好庄严身即佛。\n「大佛顶首秘灵文」：楞严叫灵文，因其灵验不可思议，这是佛顶上化佛所宣说的神咒。其功能、力量都是不可思议的。都是凡夫所不能知道的。\n「若人受持勤精进」：假如人受持楞严咒，就要精进不要懒惰。\n「皈依法宝日日新」：皈依十方无尽的法宝。「瑟尼钐」即大佛顶，即妙法。我们第一要皈依佛宝，第二即要皈依法宝。", "proof_text": null },
+          { "id": 7, "mantra_line": "（七）南無薩婆", "translation": "皈命諸大菩薩。至心承事賢聖。", "scholarly_explanation": "薩婆。一切也。", "verse": "恭敬一切摩诃萨  清净福田菩提芽\n培养灌溉常精进  功圆果满赴龙华", "commentary": "南无译为皈命。萨婆译为一切。\n「恭敬一切摩诃萨」：皈命所有的大菩萨，大菩萨即贤圣僧，如观音、势至、文殊诸贤。一切的阿罗汉也是贤圣僧。贤圣僧是福田，是清净福田。若能恭敬一切菩萨，便种了福报，长了菩提芽，还要常灌溉，好好栽培，即常精进。\n「功圆果满赴龙华」：功德圆满时便可赴龙华会，即将来弥勒菩萨成佛时的法会。", "proof_text": "真言集云。曩謨薩哩。縛。沒 䭾 冒帝。薩怛吠二合毗藥二合。" },
+          { "id": 8, "mantra_line": "（八）勃陀勃地", "translation": null, "scholarly_explanation": "勃陀。沒 䭾 。皆佛也。勃地冒帝。即菩提。翻覺道。以初地菩薩。於佛菩提。善得通達故。此約十聖。", "verse": "大彻大悟大丈夫  人天师表福慧足\n因修六度波罗蜜  果成万行妙觉如", "commentary": "勃陀即佛陀。勃地即菩提。翻为觉道。「大彻大悟大丈夫」：佛是大彻大悟的大丈夫，也是人天的师表，福慧双足。\n「因修六度波罗蜜」：如何成佛的呢？乃因因地修布施、持戒、忍辱、精进、禅定、智慧等到彼岸的法。\n「果成万行妙觉如」：在果地时成就万行、证得妙觉如如的真理。", "proof_text": null },
+          { "id": 9, "mantra_line": "（九）薩跢鞞弊", "translation": null, "scholarly_explanation": "薩跢。薩怛吠。智度論釋。薩埵。名成衆生。肇曰。秦言大心求道。賢首云。用智。上求佛道。用悲。下成衆生也。鞞弊者。什曰。毗尼。秦言善治。素疏云。鼻泥伽。此云調伏。又論名毗婆沙。此翻廣解。勝說。毗藥。即毗耶。密部翻種種最勝。謂三五乘中。菩薩爲最勝。此約三賢。\n後皈僧寶。大乘菩薩衆也。", "verse": "上求诸佛智慧道  下化众生同体悲\n善治调伏身口意  广解胜说贪瞋痴", "commentary": "萨跢即大道心众生，即菩萨。鞞弊有的译为善治。善治身口意毛病，有的译为调伏，总而言之，即修行除恶之意。所以说：「上求诸佛智慧道，下化众生同体悲」。上求诸佛的智慧道，下以大悲来教化众生。同体悲即和众生是一个。\n「善治调伏身口意」：在修道时不犯戒，调伏身口意，没有十恶。\n「广解胜说贪瞋痴」：详细地给众生说明贪瞋痴有什么害处，说了又说。\n前边所说的即皈依佛，皈依法，皈依僧，皈依一切十方贤圣僧，皈依诸大菩萨，至心来承事贤圣。", "proof_text": null },
+          { "id": 10, "mantra_line": "（一 ○ ）南無薩多南", "translation": "初句。普禮一切聖衆。", "scholarly_explanation": "或云颯哆喃。颯不怛喃。不空釋曰。大勇猛者。安師翻曰。開士。第一士也。心究竟覺。如蓮花開。謂禮上乘菩薩也。", "verse": "大勇猛者大道心  犹如莲华不染尘\n昼夜六时勤警策  常在火里炼精金", "commentary": "南无萨多南为皈依大勇猛者。何谓大勇猛？做人不敢做的，修人所不敢修的。抱定最大牺牲，不求有所得，是谓大勇猛。故又译为大开士。即开佛知见。做人间第一个先觉者。又叫大道心众生。所以说：「大勇猛者大道心」，行人所不能行，做人所不能做，忍人所不能忍，让人所不能让。人在尘世，心不在尘世。好像莲华出于污泥，而不为污泥所染。这种大道心菩萨昼夜六时恒精进，昼三时，夜三时，没有一刻懈怠，时刻勤修戒定慧，息灭贪瞋痴。昼夜六时，时刻警惕自己，不放逸，不乱讲话。\n「常在火里炼精金」，火里炼金是很不容易的，在娑婆世界就像在火坑一样，我们在火坑里来炼真金。", "proof_text": "真言集云。曩謨薩鉢多南。三藐。三沒 䭾 。句致南。" },
+          { "id": 11, "mantra_line": "（十一）三藐三菩陀", "translation": "次二句。敬禮三世正徧知覺。", "scholarly_explanation": "謂禮三世諸佛也。", "verse": "十方三世一切佛  舍身为法积功德\n累劫躬行菩萨道  饲虎救鹰求达摩", "commentary": "这句即是礼敬十方三世一切诸佛。\n「舍身为法积功德」：他们在因地时为法而捐躯。\n「累劫躬行菩萨道」：佛何以成佛，就因为生生世世都躬行实践菩萨道，利益其他的人，不利益自己，所以说「饲虎救鹰求达摩」。他为求法，为半句偈而舍身。为求法而舍身饲虎，舍身救鹰。", "proof_text": null },
+          { "id": 12, "mantra_line": "（十二）俱知南", "translation": null, "scholarly_explanation": "俱知百億數名。南。翻上首。謂皈命百億上首菩薩。及百億上首佛也。", "verse": "百亿菩萨百亿佛  上首圣众护行者\n真心求法恒不退  当来必生无忧国", "commentary": "俱知译为百亿，南翻上首。俱知南即百亿上首的菩萨，百亿上首的佛。所以说：「百亿菩萨百亿佛，上首圣众护行者」。\n护修行的人，「真心求法恒不退」，若真为法而来，哪有时间讲是讲非，制造麻烦，时时刻刻管着自己都来不及了，若真心求法，便要往前精进不退。\n「当来必生无忧国」：将来必能生无忧国，即极乐世界，亦即净瑠璃世界，和佛常在一起。", "proof_text": null },
+          { "id": 13, "mantra_line": "（十三）娑舍囉婆迦", "translation": "敬禮大辟支佛。", "scholarly_explanation": "娑舍囉。或斯陀。此云。獨一往來。即獨覺也。婆迦。或鉢攞底迦。此翻緣覺。經云。辟支迦羅，緣獨雙通。", "verse": "深山穹谷修道玄  万物生灭十二缘\n春花自开秋叶落  豁然朗照悟真诠", "commentary": "娑舍啰独觉，婆迦翻缘觉。\n「深山穹谷修道玄」：在深山穹谷里修十二因缘，玄妙的道。\n「万物生灭十二缘」：看万物自生自灭，修十二因缘法，无明缘行，行缘识，识缘名色，名色缘六入，六入缘触，触缘受，受缘爱，爱缘取，取缘有，有缘生，生缘老死，这是顺生门。\n无明灭则行灭，行灭则识灭，识灭则名色灭，名色灭则六入灭，六入灭则触灭，触灭则受灭，受灭则爱灭，爱灭则取灭，取灭则有灭，有灭则生灭，生灭则老死灭。这是还灭门。他修行这十二因缘法，研究这十二因缘法。\n「春花自开秋叶落」：他看见春天百花自己开了，秋天黄叶自己落了。\n「豁然朗照悟真诠」：便豁然间明白了，在有佛出世叫缘觉，没有佛出世叫独觉。", "proof_text": "真言集云。薩室囉縛迦。僧伽喃。" },
+          { "id": 14, "mantra_line": "（十四）僧伽喃", "translation": null, "scholarly_explanation": "喃者。密部。喃也。或你耶。皆翻上首。僧伽。翻衆。爲中乘僧衆之上首。前云。無量辟支無學。並其初心同來佛所。今敬禮無學上首。以攝有學初心也。", "verse": "辟支迦罗斯陀含  独觉缘觉义通兼\n专心致志勤拂拭  有学无学上首传", "commentary": "僧伽即出家人，「喃」即上首，有学无学的上首，有学从须陀洹初果到二果斯陀含，三果阿那含叫有学位，证得四果阿罗汉叫无学位，「喃」即他们的上首。\n「辟支迦罗斯陀含」：辟支迦罗的意思就是斯陀含。\n「独觉缘觉义通兼」：他可说是独觉也可说是缘觉，两个意思，有佛出世时他由十二因缘法而悟道就叫缘觉，无佛出世时他独在深山穹谷里自己开悟了叫独觉。\n「专心致志勤拂拭」：他在深山里勤加修行，常常把自己的妄想都扫干净了。\n「有学无学上首传」：有学位无学位的上首大阿罗汉，辟支佛。初果是见道位，断了八十八品见惑，二果、三果是修道位，四果是证道位。", "proof_text": null },
+          { "id": 15, "mantra_line": "（十五）南無盧雞阿羅漢跢喃", "translation": "敬禮大阿羅漢。", "scholarly_explanation": "四果。盧雞。翻世間。應供人天故。", "verse": "应供杀贼暨无生  世间福田须力耕\n栽培无上菩提果  惑尽真纯佛道成", "commentary": "「盧雞」翻世间，阿罗汉亦是梵语，翻为应供、杀贼、无生三个意思，阿罗汉是证果的比丘，因地时比丘，义为乞士、怖魔、破恶。证果时成阿罗汉就是应供、杀贼、无生之义。应供就是应该受人天的供养，杀贼即杀自性的烦恼贼，无生即不再受生死，得无生法忍。\n「世间福田须力耕」：阿罗汉就是世间的福田僧，世间的一切众生都应该供养阿罗汉，应种福田，用力耕耘福田。\n「栽培无上菩提果」：你要常常给它一点水才可得到觉道的果。\n「惑尽真纯佛道成」：等到粗惑、细惑、尘沙惑都断了，纯真的自性现出来，佛道便成就了。", "proof_text": "真言集。曩謨路計阿羅喝擔喃。曩謨素嚕多鉢曩喃。曩謨塞訖哩那誐弭喃。曩謨阿那誐弭喃。曩謨路計三藐 㜸 多喃。曩謨三藐鉢囉底野鉢曩喃。" },
+          { "id": 16, "mantra_line": "（十六）南無蘇盧多波那喃", "translation": "敬禮須陀洹。", "scholarly_explanation": "初果。蘇盧多。翻入。謂入聖人法性流也。波那翻逆。謂逆凡夫六塵流也。音義。梵語 � 路陀。阿鉢曩。", "verse": "今入圣人法性流  背逆凡夫六尘游\n见惑断除证初果  继续精进大慈舟", "commentary": "这是说敬礼初果须陀洹，「蘇盧多」即入圣人法性流，和圣人合而为一了，波那翻逆，逆凡夫的六尘流，不在六尘里面去游玩了。\n「见惑断除证初果」：初果的圣人，断了八十八品的见惑，不是自己说我证了初果，那是不行的。证了初果的圣人就有神通，初果有神通，能不离本位教化众生，走路时足不沾地，所以一切虫蚁都不受伤害，任运不杀生，任运不犯戒。\n「继续精进大慈舟」：但还要继续努力，精进修行，以完成大慈舟到彼岸的愿力。", "proof_text": null },
+          { "id": 17, "mantra_line": "（十七）南無娑羯唎陀伽彌喃", "translation": "敬禮斯陀含。", "scholarly_explanation": "二果。娑羯。翻一。唎陀。翻往。伽彌。翻來。一往天上。一來人間故。", "verse": "名一往来实不来  思惑断尽坐莲台\n空中常现十八变  此界他方百万该", "commentary": "这句译为敬礼一往来者即二果圣人，一往天上，一来人间，实实在在并没来过。\n「思惑断尽坐莲台」：初果断八十八品见惑，二果断八十一品思惑，初果、二果、三果，都在有学位，证四果便到无学位，真正了生死，得到无生法忍。不见少法生，也不见少法灭，见惑即对境起贪爱，对着境界着迷，不知是怎么一回事，而生起贪心、爱心、见到钱就想得到钱，见到美色就想得到美色，这都是「见」，都是见到境界，没见到时没有迷，见到时就做不得主了，糊涂了，被境界所转了。见是讲事，在境界上，一切事来时不认识。思惑是对理不认识，迷了，不知它是对还是不对。迷于理论，所以种种的妄想便生出来，这叫思惑，所谓迷理起分别，越分别越不明白，越不明白越分别，糊涂上加糊涂，愚痴上加愚痴，思惑断尽了便坐莲台，坐宝莲华。\n「空中常现十八变」：二果圣人可踊身虚空现十八变，身上出水，身下出火，身下出水、身上出火，在空中翻身，在虚空中睡觉，愿意怎样就怎样。\n「此界他方百万该」：他不但这个世界，还可以到另外的世界，可在这世界讲经说法，教化众生，又到另外的世界去讲经说法，教化众生，同时能在多少世界都现身说法。", "proof_text": null },
+          { "id": 18, "mantra_line": "（十八）南無盧雞三藐伽跢喃", "translation": "敬禮阿那含。", "scholarly_explanation": "三果。真言集中二句。一云。阿那誐弭。大論。名阿那伽弭。阿那。名不。伽彌。名來。次句。與今經同。盧雞。云世間。三藐。云正等。伽跢。云不還。謂於欲界。正不還來也。", "verse": "一切世间贤圣僧  正等正觉大智尊\n皈命顶礼求摄受  圆满菩提不减增", "commentary": "三藐翻正等，三菩提翻正觉，这是皈依一切正等的圣贤，所以说皈依。\n「一切世间贤圣僧」：贤圣僧即观音菩萨，大势至菩薩，文殊、普贤，地藏诸大菩萨。\n「正等正觉大智尊」：这些有大智慧者。\n「皈命顶礼求摄受」：身心皈命顶礼，五体投地，求一切贤圣僧，大智慧者摄受我。\n「圆满菩提不减增」：将来我也成就无上正等正觉，得到圆满的菩提，佛的果位，也不增也不减。", "proof_text": null },
+          { "id": 19, "mantra_line": "（十九）三藐伽波囉", "translation": "敬禮過未現在諸聖賢衆。", "scholarly_explanation": "伽婆囉。智論。來度彼岸。謂正到涅槃岸也。", "verse": "不还欲界证涅槃  了知万法彻底源\n无识无知常清净  非动非静离说言", "commentary": "三藐也是正等，伽婆啰翻不还。不还欲界，证得到涅槃的彼岸。\n「了知万法彻底源」：何以他能不还，就因他明白一切万法，透彻法的底源，明白法的根本。\n「无识无知常清净」：在这境界上也无思无虑，没有什么思虑，没有什么烦恼。\n「非动非静离说言」：也不动，也不静，也没有什么可说的。", "proof_text": null },
+          { "id": 20, "mantra_line": "（二 ○ ）底波多那喃", "translation": null, "scholarly_explanation": "底波。翻天。多那。即阿那。梵音賒切。翻不來。謂不還來三界天中受生也。又梵云多陀。或多他。翻如來。謂依真如法性。不來五那含天。還來無餘涅槃岸也。\n前四句（南無盧雞阿羅漢跢喃。南無蘇盧多波那喃。南無娑羯唎陀伽彌喃。南無盧雞三藐伽跢喃）。局聖。後二句（三藐伽波囉。底波多那喃）。通賢資。加。見。修。證。五位。一切小乘僧衆。盡皈命也。", "verse": "诸天神将护法城  我今祈请愿降临\n赏善惩恶查功过  谨慎修行莫胡云", "commentary": "底波即天，一切诸天，多那即不来，不到三界来受生死。这是说的一切诸天有天兵天将天神来护法城，他们护持修行持咒的。\n「我今祈请愿降临」：我现一念咒，护法神就都来了。\n「赏善惩恶查功过」：他们在世间上赏善惩恶，见有功便赏你，有过就罚你。\n「谨慎修行莫胡云」：因此修道的人不可胡说乱讲，随便说说，愿说什么就说什么，修行要检点身口意，时时要身口意三业清净。", "proof_text": null },
+          { "id": 21, "mantra_line": "（二一）南無提婆離瑟赧", "translation": "下四句敬禮諸天仙衆。", "scholarly_explanation": "提婆。翻天。離瑟赧。翻色。謂色界欲界諸天並該也。會玄云。第縛皤嚩口曩。此翻天宮。", "verse": "顶礼欲界色界天  长生久视炼仙丹\n五气朝元明大道  九转纯阳寿万年", "commentary": "南无即皈命顶礼，提婆翻天，离瑟 𧹞 翻色，即皈依欲界色界诸天众。\n「长生久视炼仙丹」：天上的天人都认为生天很好，原来他在以前都不知有佛、有法、有僧，只知道修行，修长生不老，不想死，这和佛教就有些不同。在佛教则是证果，证阿罗汉果，初果须陀洹为见道位，在修行的过程中断见惑和思惑，到四果即证道位，断无明，显法性。粗惑、细惑、尘沙惑都断了，断了尘沙惑才没有妄想，没有粗的妄想，细微细微的惑和妄想仍有，觉察不到的地方，仍然未断，到了菩萨初地、二地乃至十地仍未断，等到等觉菩萨仍有一分生相无明未断，所以未成佛。\n生天的人皆希望长生不老，守着臭皮囊，佛教中叫他们为守尸鬼。守住这尸首，舍不得这尸首，认为此臭皮囊很宝贵，腾空也带着，驾云也带去，永远和臭皮囊在一起，多逍遥，所以叫守尸鬼。当然这「鬼」的名字不太好，可以改作「守尸神」，不过，这臭皮囊就是守了几万年也还是会坏的，到时还会堕落，到底炼丹炼的是什么？有的吃痰、吃鼻涕，这是那些不懂炼丹的人所作的，有懂的人是炼精气神，炼精化气，炼气化神，炼神还虚，什么也没有，炼虚还无与虚空合而为一，然他还有执着，境界很小，不是全体大用，他就执着那个丹，就如龙执着他的那粒珠，炼丹的法门，无中又生有，炼到炼虚化无，并不大容易，还要五气朝元。五气是什么？即金木水火土，亦即心肝脾肺肾。心属火，肝属木，脾属土，肺属金，肾属水。心是红色，肝是青色，脾是黄色，肺是白色，肾是黑色。此金木水火土五气炼圆满无欠无余，恢复本体，到达五气朝元时，每一气内，每一行内，都具有五行，与五行又能合而为一。五行合成一个，就集中了，都到天门了，便得三华聚顶，五气朝元，便成活神仙，很不错的。所谓五气朝元明大道，那时就有神通，能飞行自在。身外有身，相而无相。\n「九转纯阳寿万年」：九转即修行经过一次又一次，不知修过多少次，成纯阳没有阴气，没有妒忌、障碍、烦恼，没有贪心、瞋心、痴心，就叫活死人。你说他死了吗？他还有一口气，你说他活着吗？他却没有一股人的贪、瞋、痴、嫉妒、障碍，因此这些都是阴气，然而这种纯阳和佛教不同之处，在得少为足，中道自画，半途而废，有一限度，有一境界，有所执着，还执着这臭皮囊，还没到「与万物同体，虚空为一」，未与无量无边之法界性为一，因此脱不出轮回，执着未破故，神通再大还是有个我相，我执。诸天，天人都会念咒，这咒一念就能移山倒海，把北美的山搬到南美去，他就拿着地球上的山如人玩球一样，什么事都做得到，变化无穷，自有化无，自无化有，把春天变冬天，冬天变春天，因此他们的修行也有好处和妙用的。这几年人们说，气候常改变，大约是天上神仙在显现看他们有多大神通。", "proof_text": "真言集。曩謨祢縛哩史南。曩謨悉 䭾 。吠你也。 䭾 羅哩史南。舍波曩。訖囉賀。婆沒囉陀喃。" },
+          { "id": 22, "mantra_line": "（二二）南無悉陀耶", "translation": null, "scholarly_explanation": "悉陀耶。即兜率陀。兜術陀。覩史陀。此云知足天。悉達菩薩補處。", "verse": "补处知足甚悠闲  无思无虑无挂牵\n缘熟降生娑婆界  普化群伦度女男", "commentary": "悉陀耶就是兜率天，翻知足天。\n「补处知足甚悠闲」：所谓知足常乐，能忍自安，又知足又能忍就没有烦恼，在那儿非常快乐又平静，非常的安隐，悠闲自在，这是指兜率内院。\n「无思无虑无挂牵」：什么也不思也不想，过去心不可得，现在心不可得，未来心不可得，三心了不可得。无思无虑无挂牵，你说这不是很悠闲很快乐，何以你那么多烦恼，那么不快乐，因你不是想这个，就是想那个。贪求名贪不到，生烦恼，贪求利贪不到，生烦恼，贪求美色贪不到，生烦恼，贪求不知足，贪而无厌就有很多烦恼。\n「缘熟降生娑婆界」：在补处等着降生，何谓补处？等着补佛之处，等着成佛，等到机缘成熟了便降生娑婆世界，这堪忍世界来。\n「普化群伦度女男」：普遍地教化所有的众生，男男女女，老老少少，所以佛在兜率天，就是在那儿休息，休息好了，到人间来成佛，那时就有很多工作，要教化众生，所以兜率天是很好的地方，谁生到那里都很悠闲自在，不必做，而有饭吃，有衣穿，受很多人供养。", "proof_text": null },
+          { "id": 23, "mantra_line": "（二三）毗地耶", "translation": null, "scholarly_explanation": "毗地耶。攝四王天。", "verse": "四大天王察善恶  统领鬼神日巡逻\n祸福无门人自召  因果循环莫怪他", "commentary": "这句文是说的四大天王，他们常来视察人间，谁做善，谁做恶都记下来，不止单单四大天王来巡逻，他们统领的很多鬼神，也来察善恶，不止有形的善恶他们可以察到，就是无形的，你心里打了一个恶念他也知道，你打了一个善念他也知道，你打了恶的妄想便受恶的果报，你打了善的妄想便受了善的果报，一举一动他们都知道。\n「统领鬼神日巡逻」：他们带领很多鬼神，不止白天去察善恶，晚间也巡逻，不论做什么事他们都知道。所以说：「祸福无门人自召」。得到飞灾横祸或得到福，像不知不觉发了财，这福报也是自己招来的，祸也没有门，福也没门，是人自己招来的，作善得福，做恶招祸。\n「因果循环莫怪他」：种善因结善果种恶因结恶果，丝毫不会错，所以一举一动，一言一行都要特别小心注意，不要错因果，错了因果到受果报时就会后悔了，所以因果是循环无端的，种因结果来回轮着，不要怪旁人，都是自己造的，所以说菩萨畏因不畏果，众生畏果不畏因，刚好相反。菩萨在因地时非常小心，不会错因果，所以也不会错果报，众生在因地时时刻刻的种下恶因，受到果报时却怨天尤人，天也不公道，人也不好，使我受苦，不知皆是往昔因果所应受的果报，所以说「莫怪他」，不要怪旁人，在这世界上一举一动都要特别小心，不要不守规矩，你一错了因果，后患就无穷了。", "proof_text": null },
+          { "id": 24, "mantra_line": "（二四）陀囉離瑟赧", "translation": null, "scholarly_explanation": "陀囉即尼摩羅。化樂天也。曰瑟赧者。兼色天中。惟於頗羅。即廣果天也。", "verse": "化乐天宫变化奇  逍遥自在世间稀\n衣食遂意适可止  既无烦恼更无悲", "commentary": "陀啰是化乐天，离瑟 𧹞 即包括广果天。\n「化乐天宫变化奇」：化乐天的变化很奇怪。\n「逍遥自在世间稀」：在那儿很快乐，逍遥自在什么工都不必做，思衣衣来，思食食至，想什么有什么，再没比这更逍遥自在了，就是现在科学时代什么计算机，也比不得这个自在法。\n「衣食遂意适可止」：衣服来了，你需多少就来多少，也不多也不少，正够。吃饭也是这样，来的饭也是不多也不少正够你吃，衣食遂意。\n「既无烦恼更无悲」：化乐天只受妙乐没有烦恼，没有悲痛，虽然没有人间烦恼忧愁，只是快乐，但这并不究竟，当天福享尽还会堕落。当五衰相现时寿命也没有了，所以当天福尽时还是有苦，还会堕地狱转饿鬼，做畜牲，因为不究竟，所以在佛教不修此天的福报，就再快乐也不值得欣羡。", "proof_text": null },
+          { "id": 25, "mantra_line": "（二五）舍波奴", "translation": "下三句。敬禮咒術天仙聖衆。惟願攝惡行善。", "scholarly_explanation": "舍波奴。亦云婆舍跋提。他化自在天也。", "verse": "他化自在妙无穷  快乐滔滔最安宁\n淡泊少食离诸欲  积德修善兼立功", "commentary": "舍波奴就是他化自在天，这天上的天人受胜妙乐，所谓无有众苦，但受诸乐，他们不思议的境界是无穷无尽的。以他人的神通变化来庄严自己的天宫。\n「快乐滔滔最安宁」：其快乐似水滔滔，流之不停。他化自在天的天人最平安，原子弹也炸不到，氢气弹也够不着，死光也照不了，但那是在天上，不是在人间，什么麻烦也没有。\n「淡泊少食离诸欲」：这天上的天人没有什么妄想，很清高平淡，知足少欲。什么都不贪，财、色、名、食、睡这地狱五条根都断了。\n「积德修善兼立功」：他们再能积德、修善、立功就能更进步，但是大多数到了天上享受快乐就不容易修道，经上也说，富贵学道难，此处可说快乐修道难，人在苦恼时才会发菩提心，快乐时自由自在还修什么，有人能做皇帝便不出家，真是棋输一着。宁可不做皇帝，出家比做皇帝更好。", "proof_text": null },
+          { "id": 26, "mantra_line": "（二六）揭囉訶", "translation": null, "scholarly_explanation": "揭囉訶。翻衆生。總攝諸天。眷屬衆也。", "verse": "诸天眷属种福因  同修善道作胜亲\n当知斯非究竟乐  仍须发大菩提心", "commentary": "揭啰诃翻众生，但这不是人间的众生，是天上的诸天眷属，所以说：「诸天眷属种福因」，天人都是往昔种福来的，如供养出家人，或礼拜三宝。我们何以没有福？因往昔没有种福，视钱如命，舍不得，总觉得布施给旁人自己吃了亏，人要布施我当然是最好的，自己却不肯布施，然而这些诸天眷属都是肯种福的。\n「同修善道作胜亲」：从前一起在人间同修善道，同修布施、持戒、忍辱、禅定，修得大智慧，所以今天做了殊胜的眷属。\n「当知斯非究竟乐」：我们应知天上的快乐不是究竟的，究竟的快乐只有成佛，了生死，得到究竟的涅槃才是真快乐。\n「仍须发大菩提心」：要想得到真正究竟的快乐还要发大菩提心，好好修行菩萨道，然后才能圆满无上正等正觉，那才是究竟的快乐。", "proof_text": null },
+          { "id": 27, "mantra_line": "（二七）娑訶娑囉摩他喃", "translation": null, "scholarly_explanation": "娑訶娑囉。此翻大千忍界。摩他喃。智論。摩 㝹 舍南。翻人。苑云。忍也。\n此則統該三千界中一切天仙人也。若聖若凡。莫不皈禮。", "verse": "三千大千诸天仙  忍辱精进修道虔\n若圣若凡皆皈敬  贡高我慢尽除蠲", "commentary": "娑诃娑啰翻大千忍界，即此堪忍的三千大千世界。\n「三千大千诸天仙」：三千大千世界所有的天仙都包括在内。\n「忍辱精进修道虔」：他们以前修行时修忍辱，精进，修道非常虔诚。天人有的是圣人，有的是凡夫，我们对他们都要恭恭敬敬，为什么呢？\n「贡高我慢尽除蠲」：修道最要不得的就是贡高我慢，觉得自己很了不起，这骄慢的态度一定要除，所以我们虽然出了家，做了人天的师表，切不要存贡高我慢的心，要把它「尽除蠲」，一有贡高我慢就不容易修行。", "proof_text": null },
+          { "id": 28, "mantra_line": "（二八）南無跋囉訶摩泥", "translation": "皈命大梵天衆。", "scholarly_explanation": "陀羅尼集經云。摩尼跋陀天王說咒。此云好離垢。亦云婆羅門。茂泥。此翻離欲。淨行。音義。梵迦夷。此言淨身。大梵天也。法華云。娑婆世界主。梵天王。密跡經。佛記螺髻梵王。號清淨光明佛。餘如經律異相明。", "verse": "离垢清净大梵天  威德凛凛甚庄严\n婆罗门教为宗主  少欲知足自安然", "commentary": "这句是皈敬顶礼大梵天王，和大梵天众。大梵天众翻为好离垢，离开一切的染污，修清净梵行。\n「离垢清净大梵天」：因为他们持清净梵行，持戒律就有威德凛凛的样子很庄严很自在的。\n「婆罗门教为宗主」：婆罗门教以大梵天王为他们的教主。\n「少欲知足自安然」：他们都时时少欲知足，什么也不贪，什么也不求，所谓知足常乐，他们时时都是快乐，没有烦恼。", "proof_text": "真言集。曩謨沒囉憾摩那。曩謨印怛羅野。" },
+          { "id": 29, "mantra_line": "（二九）南無因陀囉耶", "translation": "皈命帝釋天主。", "scholarly_explanation": "瑜伽護摩儀云。印捺囉野。翻帝釋天。華嚴疏。略云。釋提桓因。具云。釋迦。能也。提桓。天也。因陀羅。主也。撫育勸善。能爲天主故。大雲疏曰。天帝名有百八。一。因陀羅。此云尊重。三十三天。共尊重故。詳如彼說。忉利天主也。瓔珞經。佛記當成正覺。名無著尊。", "verse": "天主真神因陀啰  为实施权大菩萨\n积善修福行六度  释梵圣众尊重他", "commentary": "这句是说我们要皈依天主，皈依真神。天上有天主，人间有人主。地上有地主，天地人都有个主，地主即地主公。在中国广东省有个风俗，每家人都供有地主公，在门外，他是谁呢？在中国有社稷之神，土地城隍，土地是阴中之阳，管土地就是管阴间的事，阴间即鬼的世界，阳间即人的世界，鬼的世界是属阴的，但管鬼的土地公却是阴中之阳，所谓十人说他好，死后便会做土地佬，即地主公。生时人家都觉得他不错，人品很好，不损人利己，也不横行霸道，很良善的，因此大家都说他好，死了便做阴中之阳，不受罪，当土地公，土地公好像县长，城隍好像省长，地有地主，人也有人主，就是做官的。人是半阴半阳，所以做官的也是半阴半阳，或者可以说阳中之阴，因为有些贪官污吏，尽欺负老百姓，作些坏事，不往好的做，本来是半阴半阳，就变成完全阴了，这是说人间的主就是皇帝，现在许多国家仍有皇帝，如西班牙，伊朗国王巴勒维钱多得很，但是没有地方住，我看他最好搬到月球上去住，那儿就没有人可抓到他了。地主是因他以前做好事。人主也是大家拥护他做皇帝，或做总统，天上的天主是如何做呢？不是选出的，乃是业感所现的果报。\n在无量劫以前有一个女人各处替人做工，有一天她见到庙上有一尊佛，身上镀的金脱落了，庙也坍塌损坏，于是心里很不忍，回去便联合起三十二个女人，大家去向人化缘共同把庙修好了。这女人做功德主，提倡修庙，装金，把庙修好了，以此功德所感，命终便生到忉利天，由善业所感便做了天主，即一般人所说的真神。此忉利天，东西南北各有八天共三十二连中央共有三十三天，她便做了这三十三天主，亦即耶稣教、天主教所崇拜的真神，主宰万物。因他在天上做天主，因此人间的人主，地上的地主也归他管，王于三界，做三界之王，欲界、色界、无色界之王叫能天主，有一百零八个名字，这因陀啰只是其中之一，因陀啰翻为尊重，因人天所共尊重，所以造庙，替佛像装金都有功德。\n「为实施权大菩萨」：天主也是行菩萨道的，他为真实的佛法来行权法，教你信天主、信耶稣、信土地公、信天皇，这只是来引诱你一步一步地向大路上走，这叫因实施权，为了真实的，先给你一个权便的方法，教你去修行，这是大菩萨。天主往昔曾经积善修福，行布施、持戒、忍辱、精进、禅定、智慧六度。\n「释梵圣众尊重他」：一切诸天，大梵天王都对他很客气的，大家不要信天主便迷天主，信佛便迷佛，为天主为佛争执打官司。", "proof_text": null },
+          { "id": 30, "mantra_line": "（三 ○ ）南無婆伽婆帝", "translation": null, "scholarly_explanation": "亦云薄伽梵。婆龕二合。佛地論。具六義。自在。熾盛。端嚴。名稱。吉祥。尊貴也。智度論。含四義。有道德。巧別法。得名聲。破三毒也。密部。尊勝咒儀。總翻聖尊。顯十身佛。而爲三世間大聖。十法界至尊也。", "verse": "多含不翻薄伽梵  自在炽盛妙端严\n名称普闻吉祥处  尊贵人天同仰瞻", "commentary": "婆伽婆帝或薄伽梵，是梵语，有六义：自在、炽盛、端严、名称、吉祥、尊贵。因有此六义所以薄伽梵在经典上或在咒里都没有译成中文，这叫多含不翻。是五种不翻之一。何谓自在？即无在无不在。佛就是无在无不在。薄伽梵是佛的一个名字。炽盛是形容佛的威德，如火一样的旺盛。端是端正，严是威严，这是说佛有三十二相，八十种随形好，非常的端严。佛的名称普闻，所有的众生都知道，无论谁见到佛都会得到吉祥，随心满愿，如意吉祥。尊贵是说佛的十身相好，在三界里为人天所尊贵，所以说「多含不翻薄伽梵」。\n「自在炽盛妙端严」：他非常自在、炽盛、端严。\n「名称普闻吉祥处」：无论谁听到佛的名字都得到吉祥，处处都吉祥。\n「尊贵人天同仰瞻」：天人都恭敬他，瞻仰他，人人都望着他，佛好像太阳似的。", "proof_text": "真言集。曩謨婆誐伐帝嚕捺囉野。烏摩般帝。沙呬夜野。曩謨婆誐伐帝。曩囉演。那野。半左摩訶母捺囉。曩謨塞訖哩多野。" },
+          { "id": 31, "mantra_line": "（三一）嚧陀囉耶", "translation": "嚧陀下。自在天等眷屬。及諸地祇等衆。護大印咒神將。", "scholarly_explanation": "亦云嗢怛羅。翻堅持。高上。護摩儀。必理替尾曳。地天神也。", "verse": "天神眷属自在仙  地祇等众护卫前\n行善一心修真谛  常随保佑勿瞋贪", "commentary": "「天神眷属自在仙」：这是说的大自在天的天人眷属。\n「地祇等众护卫前」：地祇是说的土地神，土地公，城隍及眷属，他们保护修行持咒者。行者若是一心修行真谛，一心持咒，「行善一心修真谛」，你若修行，八万四千护法善神，金刚藏菩萨常随着保护你，修行人切记不要生瞋恨心，生贪心，若护法菩萨不高兴，修行便不容易了，所以修行人最要紧的便是没有瞋恨心，贪心和痴心。", "proof_text": null },
+          { "id": 32, "mantra_line": "（三二）烏摩般帝", "translation": null, "scholarly_explanation": "亦云。烏盧博伽。或烏怛葛。翻最勝。猛疾。護摩儀。縛野。風天神也。", "verse": "最胜猛疾大风神  倒舍拔树甚惊人\n三禅犹惧此灾难  瞋恚感召自沉沦", "commentary": "此句翻最胜，猛疾，是风神的名字，这位神力气很大，常常要争胜，又猛疾，行事很快的，风有种种，如和风，煦风，是与人无害的，在太平盛世，五日一风，十日一雨，风不鸣条，雨不破块。风不会把树枝刮响，雨不会把地上的土块打破，这是说尧舜的时代。\n古人有一首诗形容南宋时的景象：「山外青山楼外楼」，很壮观，「西湖歌舞几时休」，人玩的没有停的时候；「暖风吹得游人醉」，暖风把人吹得像喝醉了酒似的，形容气候也很好，环境也好，人也非常舒服，「只把杭州作卞州」，把杭州当作卞梁城，卞梁是宋朝的首都，这说赵构（宋高宗）在这儿迷了，乐不思蜀，把自己的国家也忘了。\n这乌摩般帝，主风之神有大势力，发起威来很厉害，房子都给刮倒了，树木连根拔起来，汽车在马路上被吹得像个皮球似的团团转，力气很不小。所以说「最胜猛疾大风神」，这风神可惹不得，谁有大脾气就是这风神帮着他，所以说「倒舍拔树甚惊人」。记得两年前有一次大风，把万佛城好几棵树都刮倒了。\n「三禅犹惧此灾难」：火烧初禅，水淹二禅，风刮三禅，所谓：「六欲诸天具五衰，三禅天上有风灾，任君修到非非想，不如西方归去来。」所以，修行不要求生天，因天福尽了，还要堕落。六欲天五衰相现时，即天人寿命终了，下生人间，循业受报，随着自己所造的善恶业而受果报。五衰即：\n（1）花冠萎，天人的帽子是用种种花作成的，非常美丽庄严，花也不落，等到天人寿命将终时，花冠上的花便落了，枯萎了，这是一种衰相。\n（2）天人所穿的衣服，不像人间的衣服会脏，一下又要洗。他们所穿的衣服，不需要洗自然干净的，他们不必买洗衣粉，也不必买洗衣机。人们以为自己有了洗衣机是很好的，不知这还是很费事，天衣根本就不必洗，自然清洁。可是五衰相现时，就有尘土了。\n（3）天人身上不会出汗，所以衣服也不会邋遢，但是五衰相现，身上便出汗了。\n（4）天人身常常放香，时时异香扑鼻，但是五衰相现时，便有了臭气，如死尸味。\n（5）天人常常在禅定中，但五衰相现时，坐也坐不住了。心慌意乱，没有定力，所以不乐本座了。坐也不是，站也不是，就在这时寿命便终了。若是他善业成熟投生为富贵的人，若是恶业成熟便做饿鬼变畜牲，堕地狱都不一定。所以做天人就有这些麻烦。\n当风灾时起，三禅天的天人寿命也都终了，这灾难是怎么招来的呢？「瞋恚感召自沉沦」，因为做人的时候脾气很大，虽然修福修到天上去，还要受这种风灾的果报，瞋恚的根没断，结果还要吃这个亏。", "proof_text": null },
+          { "id": 33, "mantra_line": "（三三）娑醯夜耶", "translation": null, "scholarly_explanation": "亦云。阿娑懵儗你。護摩儀阿仡曩曳。火天神也。", "verse": "烈火炎炎热难当  此灾现时七太阳\n山枯海干无生物  成住坏空业茫茫", "commentary": "娑醯夜耶是火神，这火神是很好、很暖的，但暖得太过了，所以说「烈火炎炎热难当」，很厉害的，热得使人受不了，太热会把人热死。火灾现时，空中出现七个太阳，把山石都烧化了，海水也烤干了，再也没有活的东西剩下了。火能烧初禅天，二禅及三禅天也有灾难，那么四禅天就有保障了吗？没有。所谓「任君修到非非想」，还是会堕落的。\n「不如西方归去来」：不如到西方成佛了再倒驾慈航，来教化众生。记得十多年前我对人讲四禅天，有几个美国人问：五禅天如何？你看，不懂佛法是很可笑。\n「成住坏空业茫茫」：一增一减是一劫，现在是减劫，增劫时，一百年人寿增一岁，人的身高也增加一寸，减劫时，一百年人寿减一岁，人的身高减一寸，减劫时由八万四千岁减至人寿十岁然后再增，增到八万四千岁，这一增一减叫一劫，一千个劫叫一小劫，二十个小劫成一中劫，四个中劫成一大劫，人在世上几十年，也就像睁眼闭眼一刹那而已。这一刹那间没有什么了不起的，不要看得那么严重，这一个世界成有二十小劫，住有二十小劫，坏有二十小劫，空有二十小劫。成、住、坏、空经过四个中劫，合起来是一个大劫，在这成住坏空中每一个人所造的业海不知多大，所以说「业茫茫」没有边际。每一个人有不同的业感，每一个人有不同的思想，每一个人造的业也是不同，在这里面，要详细地研究是无穷无尽的，犹如茫茫大海无有边际。", "proof_text": null },
+          { "id": 34, "mantra_line": "（三四）南無婆伽婆帝", "translation": null, "scholarly_explanation": null, "verse": "皈命世尊薄伽梵  无尽法宝妙湛然\n十方贤圣同聚会  一心顶礼天中天", "commentary": "薄伽梵六义现在略略讲一下，自在就是没有妄想，有妄想就不自在，就跑了，自就不在了，跑到什么地方？你打什么妄想就跑到什么地方。打吃的妄想就跑到牛油面包那里，打穿的妄想就跑到花花绿绿的衣服那里，也不自在了。打睡的妄想也不自在，所以说「念动百事有，念止万事无。心止念绝真富贵，私欲断尽真福田」，你什么也不贪，也不向内求，也不向外求。不管向内求，向外求，求不到就是苦，有苦的人都不算富贵，都是穷人。有贪心便有苦，没有贪心了，到无求处便无忧，无所求就是没有忧了，没有忧愁了。贪吃好的，住好的，睡好的，贪不到时便有烦恼。不知你们有这个经验没有，若心里着急了，口中便苦得不得了，好像吃了火炭一样，像着火似的。用功也用不好。\n「心止念绝真富贵，私欲断尽真福田」：这两句话若能真明白，一生便受用不尽，说是这么说，贪心绝不停止，所以忧愁总是有的，又怕这，又怕那，有所恐惧，就不得其正，这都是不自在。佛什么妄想也没有，什么杂念也不生，所以最自在。炽盛就好像火旺盛时，有一种光明。这智慧的光明把所有的愚痴黑暗无明烦恼都破了，若是什么事情都不懂，就是无明黑暗。若是事情来了，能明了观察，不被事所迷就是炽盛。「端严」，端就是端正，正即不偏，端然正坐不向前仰，后靠，左倚，右斜。严就是时时刻刻不马马虎虎，不疏忽，不放逸，不随随便便，不是律己不严，自己原谅自己，给自己打圆场。名称的名是名誉，称是称赞，这名称不是求来的，不是沽名钓誉，或特意对人好，让人说你好，买得一个名，这是不对的。替人做事是一种服务，只问心无愧，这样得到好名誉才是真的。不是做表面工夫给别人看，帮助他人要无所求，不要别人感谢你，对你说一句好话，真名不是求来的。不是装着老修行的样子，以得到四事供养，饮食、衣服、卧具、医药便得其所哉了。以虚伪的心挂着招牌所得的都是假的，所卖的货都是假的，真的不需要那样，只要实实在在做去，连一丝发那么细的夹杂心都没有，绝对不图虚名好假好。你抱着假好，等死时阎王爷会问你抱的是什么。到那时你才知道虚名、假好是没有用的，名者实之宾也，一个宾客而已，你有实，名自然跟着来。但也不可存这种心，应该不管人对我的评价如何，我是要往真的做，则你所得到的结果都会是正的。想要得到吉祥，就要没有脾气。凡有脾气的人，都不是真吉祥，要像菩萨时时都很慈祥快乐，不发脾气，这就是吉祥。尊贵即所行所事都要往真的做，不做没价值的事，不真便没有价值。\n薄伽梵具足这六种意思，这六种意思都是很平常，并不是很神奇的，就是老老實實地去躬行实践，不挂假面具去骗人，这是薄伽梵六义很浅显的解释。无论讲解什么经典都要实用，合用。日用伦常、行住坐卧都用得着的。这六义，也是我们一天所行所作都用得着的，不要好高骛远，或者讲的辞句美一点就认为是好的。不论经典或咒义明白了便要去做，华而无实是没有用的。\n第一句「皈命世尊薄伽梵」，世尊，薄伽梵皆佛，这是佛宝。\n「无尽法宝妙湛然」：这是皈依法宝，法是清净的，没有自性的，只是个方法，没有体性。你会用它，就明白了，就有智慧；若不明白，不会用它，就是愚痴。湛然常寂是寂静的，不是有形有相的。\n「十方贤圣同聚会」：这是僧宝，贤圣即僧宝，十方大德高僧，同聚会一起。\n「一心顶礼天中天」：十方三宝共聚会一起还是要礼敬一切诸佛，佛为天中天。", "proof_text": null },
+          { "id": 35, "mantra_line": "（三五）那囉野", "translation": null, "scholarly_explanation": "亦云娜迦。護摩儀。嚩嚕拏野。水天神也。", "verse": "掌握水族住龙宫  汪洋大海波浪涌\n滋润灌溉生万物  澎湃滂沱演洪蒙", "commentary": "「掌握水族住龙宫」：水神是管海里的众生，所以说「汪洋大海波浪涌」，在水里常游水，很好玩的，看鱼在水时游来游去，有得吃，没得吃都很快乐的。\n「滋润灌溉生万物」：花草，树木，蔬菜，五谷等万物都需要水，都借着水活命。\n「澎湃滂沱演洪蒙」：若是水大了，澎湃，滂沱声音很大。耶稣教说，洪水淹世人，皆因信假神，不信真神，所以用水来淹你，若真是这样，信了假神就犯了罪，那么去杀人放火的怎么不把他淹死，信神反而有罪，这是不是真神弄一个陷阱叫人信他，不信就应该死，这是太不公道了，各位研究看。神还有真假，真就是真还有什么假，有假就不真了，真还要神的名字干什么。", "proof_text": null },
+          { "id": 36, "mantra_line": "（三六）拏耶", "translation": null, "scholarly_explanation": "入楞伽云。刹尼迦。翻空。亦云葛納或伽伽那耶。字母。那。拏。並釋空無。空天神也。\n大悲空智經云。地天。毗盧現。風天。成就佛現。火天。彌陀現。水天。阿閦現。空天。寶生佛現。", "verse": "无形无象舜若多  视之不见闻亦歇\n成住坏空二十劫  金刚大定未曾挪", "commentary": "拏耶翻空或无，空即空界的神，其实空就是空，还要弄出一个神来管，真是没事找事干，就像政府设一个空气改良部长一样。空神是什么样子？\n「无形无象舜若多」：舜若多即空。\n「视之不见闻亦歇」：空，你看也看不见，若能看得见就不是空了，也不能嗅嗅空神的味道。\n「成住坏空二十劫」：每一大劫是四中劫，一中劫是二十小劫，成住坏空各二十小劫，合起来是一大劫，时间是很长的，但是入金刚大定的修道在这一大劫中连动都没动一下，所以说「金刚大定未曾挪」，一点也没动，地震他也不怕。若明白空理，便一切都没有障碍，连空也没有了，空也破了，把空的执着也放下了，证了空理。什么境界也没有，烦恼也没有，亦无人亦无佛，大千沙界只一沤，证得空理就是这样。", "proof_text": null },
+          { "id": 37, "mantra_line": "（三七）槃遮摩訶三慕陀囉", "translation": null, "scholarly_explanation": "槃遮摩訶。翻云。歌頌大會。歌樂天神名也。三慕陀囉。翻云海印。影照天神名也。三十三天中二。亦係菩薩權現。又瑜伽略出云。布穰暝伽。三慕達囉。施食儀云。布拶彌渴。薩謨的囉。上翻供養如雲。下翻奉獻如海。通明三十三天。雜嚴。如意也。結上而言。欲天他化自在。五大塵境神變。如佛忉利大會海印三昧。放百千海雲毫光。大三昧光明雲。豈有異哉。", "verse": "歌乐大会演妙音  哑巴唱颂聋者听\n瞽目老翁睁眼看  土木瓦石喜融融", "commentary": "这句翻为歌乐大会，但不是摇摆舞，几百几千个人挤在一起，这歌乐大会真是妙不可言。又唱歌，又奏乐，又有录音带，唱片，又有天乐鸣空，天雨宝华缤纷而下。谁在唱歌呢？哑巴。哑巴怎会唱歌呢？就那么奇怪！哑巴唱哑巴歌，好像电视，有时无声的表演，有时有声，谁听呢？聋子。试看看若非妙音聋子怎会听呢！太妙了。\n「瞽目老翁睁眼看」：老年的瞎子看人家奏音乐奏得太好了，他便要把眼睛睁开来看，不但会看，而且会说话，还会用眼睛来唱歌，不单这个，后边还更有意思。\n「土木瓦石喜融融」：土木瓦石，本是无情，但是无情的也高兴了，喜融融地笑起来。所谓霁月光风，草木欣欣，激雨疾风，禽鸟凄凄，故天地不可一日无和气，人不可一日无喜神。怎么说哑巴会唱，聋子能听，瞎子看得见呢？哑巴会唱歌就好比，当我问有没有问题时没有人做声，等没事情时就尽讲话，那时哑巴也会讲话了。聋子会听，就好似有人讲经说法时一点也听不入耳，像聋子一样，等到听歌时他听得入耳了。瞎子本来看不见，但是当他听见佛法时把眼睛也睁开了，这是不可思议的境界。至于土木瓦石就是那些不信佛法的人，他们对佛法就似土木瓦石根本就不懂，好像无情似的，有情无情同圆种智。这唱歌大会，有鸠槃茶，紧那罗，天龙八部都在那儿奏音乐，音乐可以把人的瞋恨心解除一些。\n我们学佛法，世间一切不外佛法，不要轻视别人，有人来演讲要注意听。你不知道哪一个人带了Master Key把你的无明之锁给打开了。\n问：睡时做梦算不算造业？\n答：梦里所行所作不算业，醒时勿造便是，但不能一概而论，如你说我愿意做个梦，在梦中可以造许多业，那就有罪业。如你没打妄想要在梦中造业，则与你没关系，至于平时醒着有造业的念头但没去做，那是惑不是业。\n问：阿弥陀经说我们应发愿生到极乐世界，因那里没三恶道，如果人生到极乐世界去，那么三恶道的众生就不去度了，不去管了吗？\n答：你不管他，有旁人管。若你愿意管，在那儿成了佛还可以回来管，阿弥陀佛就是这样。\n问：念观音菩萨，大悲咒和《华严经普贤行愿品》可以生到极乐世界吗？\n答：可以。《普贤行愿品》就是归向极乐的。\n问：一切有为法如梦幻泡影，那么什么是无为法？\n答：到饭厅吃饭去。很自然的，详细想知无为法有六个，可查《百法明门论》，色法十一，心法八，五十一个心所法，二十四个不相应，六个无为成百法。我们在世上觉得什么事都是真的，这正是自己骗自己，这世界所有的都是虚妄无常的，因为这样就有生老病死，有的生了，不老就死，有的等到老才死，有的老了，又有病才死，有的老了没有病而死，无疾而终。死的方法不同，每一个人境界也不同，人的生老病死各有不同，有的病了很多很久才死，有的一点病痛也没有就死了。悲欢离合，等到分别的时候，离开了就悲痛，合了就欢喜，这都是被境界所转。我们要把一切都看破，放下。不被世网所缠，在什么时候都能退一步想，不要把自己绑住了，要解脱，就是什么都不执着，一切无着，能一切无着是很妙的一种法门，谁对自己好也可以，谁对自己不好也可以，不被顺逆的境界所摇动，要认识境界，不随境迁。但说是这么说，到境界来时多数都看不破，最好学小孩子，没有一点忧愁烦恼，很天真的，到睡觉的时候就睡觉，到吃饭的时候就吃饭，玩的时候就玩，这是混沌赤子心，到长大就不同了，就有很多麻烦，要想没有烦恼，便要把一切看破，放下，才能得到自在。\n一日无过可改，即一日无功可进，行年五十而知四十九年之非，这都是叫人改过的最好理论，一日之计在于晨，在清晨我们要计划好了今天做什么。一年之计在于春，在春天要把一年要做的先计划好；一生之计在于勤，不要懒惰，光阴不等着我们，每一天很快就过去，在世界上要改过立功存德，改过即过去的不对，一定要把它改了，不要自己掩饰自己的过错，那就没有什么进步了。过年的意思就是改过自新，我们一定要想方法把自己改变好，要想世界改变好，首先从我们每一个人自己身上做起，先要没有过，不要去做害人的事，要做利人的事，对人有益的事才做，有害的事绝对不要做。这样我们对过年的意义才算真懂了。「悟以往之不谏，知来者之可追」，觉悟过去的没有做好，知道将来的还可以追得上，所谓「识迷途其未远，觉今是而昨非」，所以说知道走上错路还未远，可以改了它，知道今天是对的，昨天是不对的。\n这世界怎么这样坏？就国人的自私心作怪，人人都自私，就人人都贪，就人人都不肯利益其他的人，你也不肯利他，他也不愿利人，所以世界就一天比一天斗争坚固了，详细考察世界所以有战争，都因为人的贪心自私心作怪，若人人都无自私心，就会没有战争。你说这是不可能的，但不管它可能不可能，我们要由自己身上做起，最低限度你我不自私，则我们的家平安无事了，他们不贪不自私，则他们的家也平安了。每一个家庭平安，那么整个社会世界也就平安了，所以不是这世界不平安，而是人的自私心和贪心作怪，若能改过自新，没有自私心，世界就没有战争。有人在旧金山问我说今年怎么样，我说若你们都没有脾气，便没有灾难，谁的脾气大了灾难就会降临，灾难就是因为人的瞋恨心生出来的。人人都慈悲，没有瞋恨心，则这世界什么灾难也没有了。\n讲到这里我要讲人人都不相信的道理，可是人不信我还是要讲，我不管你相信不相信，若是尽等人相信那就没有办法了，无论何事真的或假的，有人相信，也有人不相信，不要说我说的话，就是佛说的话，天魔外道一样叫他的眷属不要相信，何况我呢？什么事他们不相信呢？\n在一九六八年那时侯，旧金山常常地震，又有预言家，又有科学家，又有这个家那个家，七家八家七扯八扯说旧金山一定要地震，把有钱的人都吓跑了，离开旧金山。是在那年正月初一，我曾经对大家说过，你们或许有人还记得。我说，我在旧金山一天，就不准旧金山地震。你说这话有没有人相信？没有人相信。甚至听都没有人敢听，听都犯法了，为什么呢？不许可！你有什么权利说不许可？你知道我没这个权利吗？你怎么知道？若我有这个权利你又怎么讲？我在旧金山一天就不准旧金山地震，不是不地震，是不准它地震，就这么讲的。这里头又要有一个解释，大的地震变小一点，小的地震就没有了，绝对不会有灾害的，可是今年就不合了，前几天就地震，但发生在利埔摩不是在旧金山，把核子厂震坏了，这是因为这国家钱太多了，叫它有这小小的损失，大家要知道什么原因地震，就是因妖魔鬼怪太多了，所以地要震一震叫他们害怕，尽搞同性恋可不得了，将来会死的。地震一下把他们都震死了怎么办？所以他们就觉悟了，要守规矩，我也不怕有这种毛病的人不高兴。", "proof_text": null },
+          { "id": 38, "mantra_line": "（三八）南無悉羯唎多耶", "translation": "頂禮世尊。", "scholarly_explanation": "名義集云。那謨悉羯羅。此云禮拜。謂此諸天神聖。皆佛菩薩化身。應悉志心皈投頂禮也。", "verse": "海印三昧光明云  森罗万象影现中\n如梦如幻如泡沫  如露如电如是穷", "commentary": "这里所谈的风神、火神、水神、地神，不要以为这些神地位很小，要知这些神都是佛所示现的，如地神是毗卢遮那佛现的，风神是北方成就佛所示现的，火神是西方阿弥陀佛所示现的，水神是东方阿閦佛所示现的，空神是南方宝生佛所示现的，因这些神都是佛所示现的，因此我们不可对他们有轻慢的心，看不起他们，因此要皈命敬礼，不要以为自己是比丘，比丘尼不应礼拜他们，这就是骄慢自满，没有什么可造就。现在谈到海印之神，海印发光，是禅宗一段功夫的境界，在你证得海印发光三昧时，把一切一切都影印到你自己的定里，所以说「海印三昧光明云」，入此海印三昧。\n「森罗万象影现中」：世界上森罗万象都可以影现出来，好似雷达，又似空中探测的卫星，把全世界各地发生的事都现出来，这种境界也可说好像做梦似的，亦可说好像虚幻的，因其是有为法，《金刚经》上说：「一切有为法，如梦幻泡影。如露亦如电，应作如是观。」所以说「如梦如幻如泡沫，如露如电如是穷」。好像早晨的露水，也好像电光石火，都是不久常，应像这样的研究推测，穷理尽性，以致于命。", "proof_text": null },
+          { "id": 39, "mantra_line": "（三九）南無婆伽婆帝", "translation": null, "scholarly_explanation": "婆句。同前。", "verse": "无妄自在大定中  炽盛智炬照梵宫\n端严威仪三千界  吉祥如意不老松", "commentary": "没有妄想就自在，有妄想就不自在。若自在就在光明定里。\n「炽盛智炬照梵宫」：智慧的火炬将天宫照耀，其端严三十二相，八十种好，再没有比这更端严了。在三千界内是众生最尊敬的，这种威仪三千，礼仪三百，端严即有威仪，能如此便能如意吉祥。\n「吉祥如意不老松」：像松树一样永远都是青的，若要详说是说不尽的，现只略说一点。", "proof_text": null },
+          { "id": 40, "mantra_line": "（四 ○ ）摩訶迦羅耶", "translation": "摩下。大梵天衆。", "scholarly_explanation": "摩句。一翻大作者。謂大梵王。能作娑婆界主。法華云。大梵天王。爲一切衆生之父。一翻大悲心。東南方梵王。名大悲。東方大梵。名救一切。有云大悲光佛所現。", "verse": "大梵天王名大悲  救护一切众生归\n四臂三眼观邪正  赏善罚恶守法回", "commentary": "这是大梵天众大梵天王，有东方、南方、西方、北方，其中有一位大梵天王名叫大悲，很慈悲的，又有一位名叫救护一切，所以说：「大梵天王名大悲，救护一切众生归」，他看众生走错路走得太远了，便想法子教他们回来，不要误入歧途。\n「四臂三眼观邪正」：他有四只手臂，三个眼睛，很神气的，在天众中他的道德、学问、神通、变化都很高，所以他用他的四臂三眼视邪正，看世界的对和不对。\n「赏善罚恶守法回」：谁若做好事，他就奖励他，谁若做坏事，他就惩罚他。", "proof_text": null },
+          { "id": 41, "mantra_line": "（四一）地唎般剌那", "translation": null, "scholarly_explanation": "地唎。阿難陀經翻甚勇。般剌那。不空翻智光。華嚴謂光徧十方梵王。慧光梵王。法華。光明大梵等。又名義。廅波摩那。此翻無量光天。一云。然燈佛現。梵云提和竭羅。", "verse": "光明徧照大勇王  不空智慧露真常\n然灯古佛权示现  普摄群机入法堂", "commentary": "这也是大梵天，地唎翻甚勇。大梵天王光明徧照十方法界，也是一个大勇猛王。「不空智慧露真常」：他有大智慧，总在真常的道上，真常即「随缘不变，不变随缘」的一种境界。\n「然灯古佛权示现」：这大勇猛王是然灯古佛所大权示现的。\n「普摄群机入法堂」：他普遍摄受一切众生到佛法的堂里。人们有时认识真理，有时不认识真理，佛法就是真理，认识就生信仰，不认识就不生信仰。认识的都是有智慧的人，不认识的是因为被无明遮，见到佛法也不认识，这是一定的道理。", "proof_text": null },
+          { "id": 42, "mantra_line": "（四二）伽囉毗陀囉", "translation": "天將衆。", "scholarly_explanation": "牟梨經云。迦羅皤底羅。此翻五兄弟天。又阿羅歌。白色。阿羅那。赤色。迦羅。黑色。冰伽羅。蒼色。犍陀羅。黃色。即成五種大功德光明。雲天。陀羅尼集云。毗摩羅。無憂德佛所現。", "verse": "天兵天将猛勇军  扫荡群邪镇妖氛\n法界澄清功德大  卫护正教永昌兴", "commentary": "这是天兵天将，天上的军队，「扫荡群邪镇妖氛」天上为什么还要天兵天将？因为天上有阿修罗和天魔外道，他们有天福，没有天权，想和玉皇大帝（帝释）作战。天兵天将是保护玉皇大帝来扫荡群魔，镇压妖氛。\n「法界澄清功德大」：天兵天将把妖魔扫除澄清功德是很大的。\n「卫护正教永昌兴」：保卫佛法常常昌盛兴旺。这一句迦罗五兄弟天，天兵天将，这五兄弟天有五彩的光明，阿罗歌翻译白色，阿罗那翻赤色，迦罗翻黑色，冰伽罗翻苍色，犍陀罗翻黄色，即成五种大功德光明云天。陀罗尼集上说，毗摩罗乃无忧德佛所化现。", "proof_text": null },
+          { "id": 43, "mantra_line": "（四三）波拏迦囉耶", "translation": "波下。天曹衆。", "scholarly_explanation": "波拏。云究竟。迦囉。云能作。下云。吒枳迦羅。翻極障礙。乃色頂天伴侶。又經云。迦留波陀。此言象跡。天有十處。居須彌埵。", "verse": "四值功曹巡世间  观察善恶过不偏\n年月日时仔细记  因果报应毫发端", "commentary": "四值功曹就是年值、月值、日值、时值，这四值功曹各自去巡查世间。\n「观察善恶过不偏」：看谁行善，谁行恶，很公平的，不会有偏见。\n「年月日时仔细记」：他把某年某月某日某时在什么地方，都详细记载下来。\n「因果报应毫发端」：善因结善果，恶因结恶果，报应毫发也不会错的，即使一根头发那么细的错也不会有的，非常公道，非常正直。这句波拏翻究竟，迦啰翻能作，即能作四值功曹的工作，能作赏罚人间善恶的工作。", "proof_text": null },
+          { "id": 44, "mantra_line": "（四四）阿地目帝", "translation": null, "scholarly_explanation": "一云。阿目多。翻無能壓。亦云。阿提目多伽。翻善思惟。三十三天中。威德輪天。善見天。色天中善見。善現等。一云。降伏衆魔王佛。善意佛現。又牟梨經云。何唎地此翻七姊妹天。", "verse": "无能压义善思惟  三十三天抖雄威\n四大部洲忤逆者  恶报难逃堕轮回", "commentary": "阿地目帝的意思是无能压，也叫善思惟。\n「无能压义善思惟」：无能压，也就是不能遮盖，不能遮盖他的智慧。\n「三十三天抖雄威」：他在三十三天上面是很威风的大英雄。四大部洲：东胜神洲，南瞻部洲，西牛贺洲，北俱庐洲。在这四大部洲的不孝顺和忤逆者「恶报难逃堕轮回」，凡是忤逆父母，或不尊师长的人，都会做饿鬼，或堕地狱，或做畜牲。轮回有三善道，三恶道。三善道是天道、人道、阿修罗。三恶道是地狱、饿鬼、畜牲。三恶道就是受恶报，受苦。", "proof_text": null },
+          { "id": 45, "mantra_line": "（四五）尸摩舍那泥", "translation": "天神衆。", "scholarly_explanation": "音意云。尸棄那。此云有髻。論云。尸棄剌那。翻云火頂。寶髻。即尸棄大梵。一云。寶火佛現。又法顯傳。尸摩賒那。漢言棄尸田地。亦翻寒林。昔有一天人。到林香花供禮。因前生故身。受持佛十善戒。得生三十三天。自然快樂。一切鬼神。皆來跪拜。", "verse": "宝髻火顶大天神  奉行十善积功勋\n鬼仙灵物来瞻礼  躬行实践因果真", "commentary": "尸摩舍那泥翻译成宝髻，又翻译成火顶，这是一个在天上的天神。他怎样得到宝髻火顶的相貌呢？因为他奉行十善，不杀生，不偷盗，不邪淫，不妄言，不绮语，不两舌，不恶口，一点贪瞋痴也没有。\n「奉行十善积功勋」：一点功一点功地积聚，久而久之便很多啦，所以「鬼仙灵物来瞻礼」。一切的鬼，一切的仙，以及一切有灵的东西都来瞻礼这位宝髻火顶天神。\n「躬行实践因果真」：他自己做什么事，实实在在，躬行实践对因果很认真，一点不马虎，所以他有这种威德，有这种宝髻相好。\n楞严咒里面包括的一切天神众，天将众，功曹众，一切天王圣贤，佛菩萨阿罗汉，我们一诵这个咒，一切的鬼神都要恭恭敬敬，守规矩啦。因为这些都是鬼神王的名字，他们听见王的名字，就都循规蹈矩守法啦，不敢为非作歹啦。常常诵持楞严咒，就能得到大感应，世界也就没有灾难。所以楞严咒的力量是最不可思议的，我们现在用很浅显的句子，来表达它的万分中的一分意思，虽然只有万分之一分，你不妨记一记，因为只有这点点，就可明白很多。讲楞严咒，这个讲法是从来没有的。希望多一点人能知道楞严咒的妙处，这个世界就会平安，所以现在我们讲楞严咒，也就是转移世界的灾难。", "proof_text": null },
+          { "id": 46, "mantra_line": "（四六）婆悉泥", "translation": "天兵衆。", "scholarly_explanation": "或波斯匿。翻云勝軍。下云。婆吒霰尼。即是外道。無想天屬。一云。鬬戰勝佛所現。", "verse": "所向无敌号胜军  不战而降弃甲兵\n以德服人弭灾祸  望风披靡护安平", "commentary": "波斯匿翻胜军，又翻译外道。外道住在无想天，那地方总是没有事情，要找事情干，有军队叫胜军，是天神众组成的，好像天上的游击队似的，游击队所向无敌，无论到什么地方去，一定胜利的。所向无敌，只要军旗往什么地方一指，该地方的军队就抵抗不住，「所向无敌号胜军」，这个军队叫常胜军队，什么时候也不打败仗。\n「不战而降弃甲兵」：这个不战而降有两个说法，一个是尽打败仗的军队，到什么地方，不需要打仗，就把胄甲、刀枪剑戟丢了便跑，对方说：「老乡老乡！缴枪缴枪。」他说：「OK，yes!」把枪放下就跑。这叫弃甲兵而走，或百步而后止或五十步而后止。跑五十步的兵，就笑跑一百步的军队多没用，跑得那么远，你看我才跑五十步。五十步笑百步，说军队没有尚武精神，不够勇敢。以五十步笑百步，你说这应该不应该，对不对？都是跑，只是跑得慢一点，怎可笑跑远的人没胆量！这是不战而降弃甲兵。另外一个讲法，你本身是常胜的军队，到处所向无敌，对方一听说常胜军队来啦，就弃甲逃跑。弃甲兵就是把穿的胄甲、拿的刀枪都放下就跑，这是对方向自己投降，不战而降弃甲兵。弃甲兵又有两个意思，有的弃甲而跑，有的把武器放下投降，听你的指挥。\n「以德服人弭灾祸」：这个军队要以德服人，并不是以战而战，用尚武精神，杀人愈多愈好，所谓「争地一战，杀人盈野；争城一战，杀人盈城」以杀人为能事，这是不对的。所以兵不血刄，到处人都竖起白旗投降，用德行来处理军队，不要以杀人为能事，不要像秦国大将白起把降卒（赵国）二十万，都活埋在一个几英里的大坑里面，所以秦将白起，到了现在还要受地狱畜牲的果报，还做猪，因为他太残忍了。所以要以德服人弭灾祸，消灭世界的灾祸。\n「望风披靡护安平」：如果能以德服人，敌人便望风披靡弃甲投降，世界便能获得平安。", "proof_text": null },
+          { "id": 47, "mantra_line": "（四七）摩怛唎伽拏", "translation": "天男女衆。", "scholarly_explanation": "一云。摩納縛迦。翻云雲童。一云。摩怛理迦。翻云本母。牟梨經云。摩怛羅建。此云三十三天。此即忉利一切天男天女諸眷屬也。有云。悉達菩薩摩耶菩薩示現。又梵云摩偷。翻曰美地天。亦居須彌埵中。", "verse": "云童木母御风行  闪电霹雳醒瞶聋\n万物并作原无事  真俗互用本圆通", "commentary": "「云童木母御风行」：因为上面是云童，摩纳缚迦翻云童，摩怛理迦翻本母，我大胆改了，把本母改成木母，因为云童木母都是属于天上腾云驾雾的，若说是本母，好像不合云童的意思，云童属于金木水火土五行的变化。\n总而言之，这句咒文天男女也可以说是云童，也可以说是本母，所以两个翻译法都可以的。这翻译法没有把意思完全翻译，所以我不管对不对，给它翻译成木母，因为这个天男女，用本母这个名词没有什么讲法。从前吴教授说《华严经》讲本母，那是《华严经》，但是在楞严咒，不能那么讲的，学问的问题不能马虎，也不能千篇一律，要有活动的智慧。「云童木母御风行」，在风里面走。\n「闪电霹雳醒瞶聋」：有眼睛的人看得到闪电，没眼睛的人看不见闪电，于是乎打一个霹雳，那么聋子也听见了，因为它声音很大，所以醒瞶聋，醒就是把看不见的，听不见的，都给它一个醒觉。\n「万物并作原无事」：这个天地间的事情，生生化化，化化生生，自有化无，自无化有，这是本来的一种道理，原无所事事的，不是头上安头故意造出来的，本来无所事的，万物并作而不相害，有道是并行而不悖，万物生也。假如说上帝管这个世间，他不是每一个事情都管，看看这个蚂蚁怎么样？那个蚊虫怎么样？他不管那么多的事情！生生化化，化化生生，这是一种很自然的道理，它无所事事，不是像我们做一个总统，简直不得了，今天坐也坐不住，明天躺也躺不好，看怎么办，石油有了问题，能源又不够了，啊！这怎么办呢？无事找事情干，没有那才能，有那个才能，根本不需要忧愁。\n「真俗互用本圆通」：真不碍俗，俗不碍真，真俗互相会用，不好的也好啦，不会用，好的也变不好。会用，可以逢凶化吉，避难呈祥，不会，很多很多的意外就发生了，不知明哲保身，诸葛一生唯谨慎，这个道理，所以本来好事，到你那里你不会用便弄坏了，本来不好，你若会弄它就好了，所以一切法，没有定法，没有一定的，就看你这个人会用不会用。你要懂了，什么事情也就不需要那么认真执着，有什么可执着的，到死的时候，看你死不死，你执着，你说我不会死，到时候一样死，你信不信！所以佛法是圆融的，不要看不穿。真懂了一切事OK。", "proof_text": null },
+          { "id": 48, "mantra_line": "（四八）南無悉羯唎多耶", "translation": null, "scholarly_explanation": "仝前。（三十九至四十八句）如是權實天神。皆當皈命投禮。", "verse": "能礼所礼性相空  感应道交默然通\n如是权实现天众  悉皆皈命永无穷", "commentary": "这句以前已经讲过了，然每一句咒文都有无量的意思，这句的意思就是礼拜诸天，一切天众，天兵天将，天曹众，天男女众，都不存贡高心，都要向他们礼拜。所以说「能礼所礼性相空」，能礼是我们礼拜，所礼的是一切的天众，性相空，也就是能礼和所礼，都不要着相。无相，不要执着说我是一个能礼的，一切天众是我们所礼的，没有执着这个性，也不执着这个相，无性无相，性相是空的。\n「感应道交默然通」：虽然是空的，但是功不唐捐，你所行所做种什么因结什么果，所谓「敬人者，人恒敬之，礼人者，人恒礼之」，你能礼一切诸仙，他们对你也是欢喜的，帮助你的，虽然帮助你，可不要存这么一个心，不要说，我叩了头，就得到什么结果，一切天众都来帮助我，一存这个心，那就是着相了。\n「如是权实现天众」：一切诸天，天兵天将，天曹天众，天男女都是大权示现来维持法界的规律，因为这样，所以要「悉皆皈命永无穷」，我们都要皈命顶礼，恭恭敬敬的，不可存贡高我慢心。", "proof_text": "真言集。曩謨婆誐伐帝。摩訶迦囉野。帝哩布囉曩。誐囉尾帝哩。布拏迦羅野。阿地穆訖哩多迦。溼摩舍曩。縛枲你野。摩訖哩誐拏。曩謨塞訖哩多野。" },
+          { "id": 49, "mantra_line": "（四九）南無婆伽婆帝", "translation": null, "scholarly_explanation": "聖尊。貫下五部。", "verse": "兜率降世入母胎  出家成道苦修来\n大转法轮度群众  无上菩提正法开", "commentary": "「兜率降世入母胎」：释迦牟尼佛在兜率内院等到时候到了，就降生人间，他先选择父母，谁可以做他的父母？选来选去，选到印度的净饭王和摩耶夫人，他觉得他们两位德行够了，净饭王可以做他父亲，摩耶夫人可以做他母亲，所以他从兜率内院降生到人间。入母胎，住胎时，在母亲的腹里就如在大宝楼阁中，来为鬼神说法。出胎长大出家，在雪山修六年苦行，然后在菩提树下成道。以佛那种功德，尚且要雪山六年苦行，受过很多的苦才成道，本来佛修不修苦行都是一样的，不过他愿意给众生示现一个榜样，所以他出生于王宫里，富贵到极点，借着现有的富贵修道不是很好吗？可是他舍弃王位，还要在雪山苦行六年，然后在菩提树下，一坐七七四十九日，夜睹明星而悟道。悟道之后，转大法轮教化一切众生，所以「大转法轮度群众」转法轮度一切群众。\n「无上菩提正法开」：转大法轮教化众生，他得到无上正等正觉，正法眼藏，弘扬正法，教化你我他一切众生，这是佛修道的经过，我们众生更应该特别注意，勇猛精进。", "proof_text": null },
+          { "id": 50, "mantra_line": "（五 ○ ）多他伽跢俱囉耶", "translation": "如來種族衆。", "scholarly_explanation": "多他。如來也。即佛部。中方毗盧佛主。三十七聖。皆從流出。俱囉。翻種族衆。", "verse": "中央佛部毗卢尊  如来种族化群伦\n普修万行波罗蜜  诸法无我证圆通", "commentary": "多他伽跢翻译如来，也就是佛部，楞严咒有五部，分处五方，中央佛部，以毗卢遮那佛为教主。西方莲华部，以阿弥陀佛为教主。东方金刚部，以阿閦佛为教主，即消灾延寿药师佛。南方是宝生部，以宝生佛为教主。北方羯磨部，以成就佛为教主。共五部。这个世间由这五部教主来管理和镇压这五大魔军，五大魔军们才循规蹈矩，虽然循规蹈矩，可是他们仍想一点一点地把这个世界弄坏，这世界有种种灾难发生，天魔外道弄出来的，他们惟恐天下不乱，惟恐这世间坏得不快点，可是这五方佛在那里镇着，他们偷偷地破坏，不敢明目张胆。\n世间的魔和佛是对立的，佛教化众生早成佛道，魔教化众生早成魔道。但佛是魔帮他成的，因此魔正是佛教徒的善知识。修道人要能逆来顺受，能在反面知道好处。我们要恭敬佛，也不反对魔王。冤亲平等，佛魔一如，要能如是无憎亦无爱，无善亦无恶，这境界就差不多了。楞严咒这五部以后会再清楚地讲到。这个俱啰耶是佛的种族，如来的种姓，就是信佛的佛教徒。\n「中央佛部毗卢尊」：中央是佛部，属土，土能生万物，土旺于四季，一年四季都是土旺，春夏秋冬，春天木旺，夏天火旺，秋天金旺，冬天水旺。那么一年只有四季，怎么有五行，这怎么办呢？因为土是中央，金木水火是四边，所以春夏秋冬是四季，春属木旺，夏属火旺，秋属金旺，冬属水旺，你看冬天就是泛潮啦，这不是说这么一点点，广东话叫「回南」就是泛潮啦。那么四季没有又怎么办呢？土旺于四季，春天三个月，在三个月九十天里头，有土在里头，有土就能生，夏天，秋天，冬天都有土。所以中央是戊己属土，东方是甲乙属木，南方是丙丁属火，西方是庚辛属金，北方是壬癸属水。这是五行相生相克。「中央佛部毗卢尊」，毗卢是毗卢遮那，是梵语，翻译遍一切处。\n「如来种族化群伦」：中央是佛部，佛的种族来教化所有的众生。\n「普修万行波罗蜜」：普遍修万行，六度万行，十度万行，波罗蜜到彼岸的法。\n「诸法无我证圆通」：得到诸法无我，诸法无常，证圆通的妙理，一切都圆通通融无碍。", "proof_text": null },
+          { "id": 51, "mantra_line": "（五一）南無般頭摩俱囉耶", "translation": "蓮花王種族菩薩衆。", "scholarly_explanation": "般頭。蓮花部。西方彌陀佛主。觀音。法波羅密菩薩。爲伴侶衆。", "verse": "西方弥陀宝莲华  等候众生早到家\n一心持名恒不退  十万亿土刹那达", "commentary": "这个是莲华部。\n「西方弥陀宝莲华」：西方是弥陀佛，他主持莲华部。这个般头摩本来是红莲华，但是这儿没有说红莲华，而是什么色的莲华都有，红、白、黄、紫、青。所以说赤色赤光，黄色黄光，白色白光，青色青光。\n「等候众生早到家」：他们那里预备着莲华，准备所有众生到那里去。花开见佛悟无生，到那里成佛。早到家，就是不要到迟啦。\n「一心持名恒不退」：那么怎么样才能去呢？没有旁的，就是一心念「南无阿弥陀佛」，专一其心恒不退，你常常地不向后退，就可以啦！念佛，或者念观世音菩萨也可以。\n「十万亿土刹那达」：十万亿国土很快很快的一刹那间就到了，所以我们想要生极乐世界去，先念「南无阿弥陀佛」，一定会很快到极乐世界。", "proof_text": null },
+          { "id": 52, "mantra_line": "（五二）南無跋闍羅俱囉耶", "translation": "金剛族衆。", "scholarly_explanation": "金剛部。東方阿閦佛主。金剛手波羅密菩薩。爲伴侶衆。", "verse": "金刚部主阿閦佛  药叉大将各巡逻\n天魔眷属望风避  牛鬼马神急奔波", "commentary": "跋阇罗就是金刚菩提海的Vajra，跋阇罗就是金刚，俱啰耶就是眷属。金刚部的眷属。谁是金刚部的部主，部主是阿閦佛。东方瑠璃世界，也就是我们常念的消灾延寿药师佛。他怎么能消灾延寿？我们念他，究竟是我们消灾延寿，还是药师佛消灾延寿？这证明是我们念的人能消灾延寿，可是我们念的人，想消灾延寿，这又是一个贪心，又是一个有所求，又是着相，凡所有相皆是虚妄，要显出相在里边，那么我们念消灾延寿药师佛，希望自己消灾延寿，这即是贪心又是自私心，你们各位说对不对？那么这消灾延寿是谁呢？也不是药师佛消灾延寿，也不是我们自己消灾延寿，我们自己没有灾难，又消什么灾，延什么寿？并不是说，我不念药师佛我现在就死啦，还要延寿还要消灾，这未免很迷信。那我们这消灾延寿给谁？给所有有灾的众生，甚至于就要命终的众生，我们给他们回向念消灾延寿药师佛。这个理是广义的，不是狭义的。\n你们各位想一想是不是，所以我们念佛，一举一动修行，都要懂得真正的理论，不是那么盲从，人云亦云，人家说这样子，我也说这样子，人家说那样子，我也说那样子。墙头草，随风倒，学佛的人要有真正的智慧，真正的智慧不是说尽看人家的不对，要注重理论，把理论研究清楚，我们念消灾延寿药师佛是为所有有灾难的众生，命将要终的众生来念，这才是利益众生，才是行菩萨道。\n这个俱啰耶前面讲过好几次，就是眷属。这个金刚部的眷属就是金刚部的八万四千金刚藏菩萨，来拥护这个行人。所以说金刚部主阿閦佛。前边讲的佛部是毗卢遮那为部主，莲华部是阿弥陀佛为部主，现在讲东方，东方是金刚部，阿閦佛就是金刚部的部主，管的是金刚，所以他有十二药叉大将。\n「药叉大将各巡逻」：药师佛有十二药叉大将，他们到各处去管闲事，看哪个天魔外道不守规矩，就好像警察似的去抓去，去降伏去巡逻，我们警察是有形的金刚，药叉大将是无形的，看不见，但是肯定有的，你不要怀疑。\n「天魔眷属望风避」：这个天魔的眷属，天魔外道，妖魔鬼怪，那些牛鬼蛇神，不叫它牛鬼蛇神，叫它牛鬼马神，望风走避，「牛鬼马神急奔波」，牛鬼马神快快跑，因为它见不得。", "proof_text": null }
+        ];
+ // --- DOM 元素获取 ---
+        const counterEl = document.getElementById('counter');
+        const mantraLineEl = document.getElementById('mantra-line');
+        const proofTextBlock = document.getElementById('proof-text-block');
+        const proofTextEl = document.getElementById('proof-text');
+        const translationBlock = document.getElementById('translation-block');
+        const translationEl = document.getElementById('translation');
+        const scholarlyExplanationBlock = document.getElementById('scholarly-explanation-block');
+        const scholarlyExplanationEl = document.getElementById('scholarly-explanation');
+        const verseBlock = document.getElementById('verse-block');
+        const verseEl = document.getElementById('verse');
+        const commentaryBlock = document.getElementById('commentary-block');
+        const commentaryEl = document.getElementById('commentary');
+        const prevButton = document.getElementById('prev-button');
+        const nextButton = document.getElementById('next-button');
+        const jumpInput = document.getElementById('jump-input');
+        const jumpButton = document.getElementById('jump-button');
+        const fontSelect = document.getElementById('font-select');
+        const themeSelect = document.getElementById('theme-select');
+        const settingsButton = document.getElementById('settings-toggle-button');
+        const settingsPanel = document.querySelector('.settings-panel');
+        const settingsIconClosed = document.getElementById('settings-icon-closed');
+        const settingsIconOpen = document.getElementById('settings-icon-open');
+        const navButtons = document.getElementById('nav-buttons');
+        const mainContainer = document.getElementById('main-container');
+        
+        // --- 飘花效果元素和设置 ---
+        const petalContainer = document.getElementById('petal-container');
+        const petalToggleBtn = document.getElementById('petal-toggle');
+        const petalDensitySlider = document.getElementById('petal-density');
+        const petalSizeSlider = document.getElementById('petal-size');
+        const petalSpeedSlider = document.getElementById('petal-speed');
+        const petalColorPicker = document.getElementById('petal-color-picker');
+        const petalShapeSelect = document.getElementById('petal-shape');
+        
+        let currentIndex = 0;
+        const totalEntries = data.length;
+        let navTimeout;
+
+        // --- 飘花效果状态变量 ---
+        let petalIntervalId = null;
+        let petalSettings = {
+            enabled: false, // <-- 修改为 false
+            density: 4,
+            size: 10,
+            speed: 10,
+            color: '#ffb6c1',
+            shape: 'shape-default'
+        };
+
+        // --- 核心功能函数 ---
+        function displayEntry(index) {
+            const entry = data[index];
+            counterEl.textContent = `第 ${entry.id} / ${totalEntries} 句`;
+            mantraLineEl.textContent = entry.mantra_line;
+
+            updateBlock(proofTextBlock, proofTextEl, entry.proof_text);
+            updateBlock(translationBlock, translationEl, entry.translation);
+            updateBlock(scholarlyExplanationBlock, scholarlyExplanationEl, entry.scholarly_explanation);
+            updateBlock(verseBlock, verseEl, entry.verse);
+            
+            if (entry.commentary && entry.commentary.trim() !== '') {
+                commentaryBlock.classList.remove('hidden');
+                renderCommentary(entry.commentary);
+            } else {
+                commentaryBlock.classList.add('hidden');
+            }
+
+            prevButton.disabled = index === 0;
+            nextButton.disabled = index === totalEntries - 1;
+            jumpInput.max = totalEntries;
+        }
+
+        function renderCommentary(text) {
+            commentaryEl.innerHTML = '';
+            const parts = text.split(/(\「.+?」[：|:])|(\n)/).filter(part => part && part.trim());
+            parts.forEach(part => {
+                if (part.match(/^\「.+?」[：|:]$/)) {
+                    const verseElement = document.createElement('pre');
+                    verseElement.className = 'commentary-verse';
+                    verseElement.textContent = part.slice(1, -2);
+                    commentaryEl.appendChild(verseElement);
+                } else {
+                    const proseElement = document.createElement('p');
+                    proseElement.className = 'commentary-prose';
+                    proseElement.textContent = part.trim();
+                    commentaryEl.appendChild(proseElement);
+                }
+            });
+        }
+        
+        function updateBlock(blockElement, textElement, content) {
+            if (content && content.trim() !== '') {
+                textElement.textContent = content;
+                blockElement.classList.remove('hidden');
+            } else {
+                blockElement.classList.add('hidden');
+            }
+        }
+
+        // --- 飘花效果函数 ---
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal', petalSettings.shape);
+            
+            const size = (Math.random() * 0.6 + 0.8) * petalSettings.size;
+            const duration = (Math.random() * 8 + 7) * (20 / (petalSettings.speed + 1));
+            
+            petal.style.left = `${Math.random() * 100}vw`;
+            petal.style.width = `${size}px`;
+            petal.style.height = `${size * 1.2}px`;
+            petal.style.animationDuration = `${duration}s`;
+            petal.style.setProperty('--sway', Math.random() * 2 - 1);
+            
+            petalContainer.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000 + 500);
+        }
+
+        function stopPetalAnimation() {
+            if (petalIntervalId) clearInterval(petalIntervalId);
+            petalIntervalId = null;
+            petalContainer.innerHTML = ''; // 清空所有花瓣
+        }
+
+        function startPetalAnimation() {
+            stopPetalAnimation();
+            if (petalSettings.enabled && petalSettings.density > 0) {
+                const interval = 2000 / petalSettings.density;
+                petalIntervalId = setInterval(createPetal, interval);
+            }
+        }
+
+        // --- 事件监听器 ---
+        settingsButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = settingsPanel.classList.toggle('open');
+            settingsButton.classList.toggle('open', isOpen);
+            settingsIconClosed.style.display = isOpen ? 'none' : 'block';
+            settingsIconOpen.style.display = isOpen ? 'block' : 'none';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!settingsPanel.contains(e.target) && !settingsButton.contains(e.target)) {
+                if (settingsPanel.classList.contains('open')) {
+                    settingsPanel.classList.remove('open');
+                    settingsButton.classList.remove('open');
+                    settingsIconClosed.style.display = 'block';
+                    settingsIconOpen.style.display = 'none';
+                }
+            }
+        });
+
+        /* 移除了 mainContainer 的点击事件，因为现在按钮默认可见 */
+        /* 如果你仍然需要点击空白处显示/隐藏按钮，可以把之前的 JS 代码加回来 */
+        /* 并把 .navigation-buttons 的 opacity 默认设为 0 */
+        
+        prevButton.addEventListener('click', () => { if (currentIndex > 0) { currentIndex--; displayEntry(currentIndex); } });
+        nextButton.addEventListener('click', () => { if (currentIndex < totalEntries - 1) { currentIndex++; displayEntry(currentIndex); } });
+
+        jumpButton.addEventListener('click', () => {
+            const pageNum = parseInt(jumpInput.value, 10);
+            if (!isNaN(pageNum)) {
+                const targetIndex = data.findIndex(item => item.id === pageNum);
+                if (targetIndex !== -1) { currentIndex = targetIndex; displayEntry(currentIndex); } 
+                else { alert(`找不到句号为 ${pageNum} 的内容。`); }
+            } else { alert(`请输入有效的数字。`); }
+            jumpInput.value = '';
+        });
+        
+        jumpInput.addEventListener('keyup', e => { if (e.key === 'Enter') jumpButton.click(); });
+        
+        fontSelect.addEventListener('change', e => {
+            document.body.className = document.body.className.replace(/font-\w+/g, '');
+            document.body.classList.add(`font-${e.target.value}`);
+        });
+        
+        themeSelect.addEventListener('change', e => {
+            document.body.className = document.body.className.replace(/theme-\w+/g, '');
+            document.body.classList.add(`theme-${e.target.value}`);
+            const newPetalColor = getComputedStyle(document.body).getPropertyValue('--petal-color').trim();
+            petalColorPicker.value = newPetalColor;
+            petalSettings.color = newPetalColor;
+            document.documentElement.style.setProperty('--petal-color', petalSettings.color);
+        });
+
+        // 各部分字体控制
+        const sections = ['translation', 'scholarly-explanation', 'verse', 'commentary'];
+        sections.forEach(section => {
+            const sectionControls = document.querySelector(`.settings-panel div[data-section="${section}"]`);
+            const sizeSlider = sectionControls.querySelector('.size-slider');
+            const colorPicker = sectionControls.querySelector('.color-picker');
+            const boldToggle = sectionControls.querySelector('.bold-toggle');
+
+            sizeSlider.addEventListener('input', (e) => {
+                document.documentElement.style.setProperty(`--${section}-font-size`, `${e.target.value}px`);
+            });
+            colorPicker.addEventListener('input', (e) => {
+                document.documentElement.style.setProperty(`--${section}-color`, e.target.value);
+            });
+            boldToggle.addEventListener('click', () => {
+                boldToggle.classList.toggle('active');
+                const fontWeight = boldToggle.classList.contains('active') ? 'bold' : 'normal';
+                document.documentElement.style.setProperty(`--${section}-font-weight`, fontWeight);
+            });
+        });
+
+        // --- 飘花效果事件监听器 ---
+        petalToggleBtn.addEventListener('click', () => {
+            petalSettings.enabled = !petalSettings.enabled;
+            petalToggleBtn.classList.toggle('active', petalSettings.enabled);
+            petalToggleBtn.textContent = petalSettings.enabled ? 'ON' : 'OFF';
+            if (petalSettings.enabled) {
+                startPetalAnimation();
+            } else {
+                stopPetalAnimation();
+            }
+        });
+
+        petalDensitySlider.addEventListener('input', e => {
+            petalSettings.density = Number(e.target.value);
+            startPetalAnimation();
+        });
+
+        petalSizeSlider.addEventListener('input', e => {
+            petalSettings.size = Number(e.target.value);
+        });
+
+        petalSpeedSlider.addEventListener('input', e => {
+            petalSettings.speed = Number(e.target.value);
+        });
+
+        petalColorPicker.addEventListener('input', e => {
+            petalSettings.color = e.target.value;
+            document.documentElement.style.setProperty('--petal-color', petalSettings.color);
+        });
+        
+        petalShapeSelect.addEventListener('change', e => {
+            petalSettings.shape = e.target.value;
+        });
+
+        // --- 页面初始化 ---
+        document.addEventListener('DOMContentLoaded', () => {
+            displayEntry(currentIndex);
+            const initialPetalColor = getComputedStyle(document.body).getPropertyValue('--petal-color').trim();
+            petalColorPicker.value = initialPetalColor;
+            petalSettings.color = initialPetalColor;
+            startPetalAnimation();
+        });
+    </script>
+</body>
+</html>
+       
